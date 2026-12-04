@@ -6,15 +6,7 @@ puede aportar.
 
 ---
 
-## 1. Retrato / foto
-
-| Archivo | Dónde aparece | Especificación |
-|---|---|---|
-| `public/steven.jpg` | Home (sección "sobre mí") y página **/about** | Foto profesional vertical (~1200×1500), encuadre centrado. Al subirla, cambiar `hasPortrait: true` en `src/lib/site.ts`. Mientras tanto se muestra un monograma "SG". |
-
----
-
-## 2. CV
+## 1. CV
 
 | Archivo | Dónde se enlaza | Nota |
 |---|---|---|
@@ -22,7 +14,7 @@ puede aportar.
 
 ---
 
-## 3. Open Graph (previsualización al compartir el link)
+## 2. Open Graph (previsualización al compartir el link)
 
 Imágenes **1200×630 px**. Aparecen cuando compartes el link en WhatsApp, LinkedIn, X, etc.
 
@@ -39,7 +31,7 @@ Imágenes **1200×630 px**. Aparecen cuando compartes el link en WhatsApp, Linke
 
 ---
 
-## 4. Favicon / PWA (opcional, recomendado)
+## 3. Favicon / PWA (opcional, recomendado)
 
 | Archivo | Nota |
 |---|---|
@@ -48,7 +40,7 @@ Imágenes **1200×630 px**. Aparecen cuando compartes el link en WhatsApp, Linke
 
 ---
 
-## 5. Texto / enlaces (no son imágenes, pero quedan pendientes)
+## 4. Texto / enlaces (no son imágenes, pero quedan pendientes)
 
 `src/lib/site.ts` (✅ ya configurado con datos reales):
 

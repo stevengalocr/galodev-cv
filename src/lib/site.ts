@@ -18,7 +18,7 @@ export const CONTACT = {
 export const PERSON = {
   firstName: "Steven",
   brand: "GaloDev",
-  /** Portrait file under /public. Flip hasPortrait once public/steven.jpg exists. */
+  /** Portrait file under /public (4:5, face in the upper square). */
   portrait: "/steven.jpg",
-  hasPortrait: false,
+  hasPortrait: true,
 };

@@ -42,8 +42,7 @@ Las capturas e íconos de cada producto son reales (tomadas de los sitios en viv
 viven en `public/work/<slug>/` (`desktop.webp`, `detail.webp`, `mobile.webp`, `icon.png`).
 Una prueba verifica que cada archivo referenciado exista.
 
-Pendientes: la foto (`public/steven.jpg` + `PERSON.hasPortrait = true` en `src/lib/site.ts`),
-el CV (`public/cv.pdf`) y las imágenes Open Graph. Ver **[ASSETS-TODO.md](./ASSETS-TODO.md)**.
+Pendientes: el CV (`public/cv.pdf`) y las imágenes Open Graph. Ver **[ASSETS-TODO.md](./ASSETS-TODO.md)**.
 
 ## Variables de entorno
 

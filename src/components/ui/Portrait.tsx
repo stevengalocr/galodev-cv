@@ -3,14 +3,14 @@ import { PERSON } from "@/lib/site";
 import { cn } from "@/lib/utils/cn";
 
 /**
- * Steven's portrait. Until the real photo is added (public/steven.jpg, then
- * set PERSON.hasPortrait in src/lib/site.ts) it renders a designed monogram,
- * so the page never shows an empty slot.
+ * Steven's portrait. The crop keeps the top of the photo, so the
+ * face stays framed at any ratio. Without a photo (PERSON.hasPortrait in
+ * src/lib/site.ts) it renders a designed monogram.
  */
 export function Portrait({
   ratio = "1 / 1",
   className,
-  sizes = "(min-width: 640px) 16rem, 10rem",
+  sizes = "16rem",
 }: {
   ratio?: string;
   className?: string;
@@ -25,7 +25,7 @@ export function Portrait({
       )}
     >
       {PERSON.hasPortrait ? (
-        <Image src={PERSON.portrait} alt="Steven Galo" fill sizes={sizes} className="object-cover" />
+        <Image src={PERSON.portrait} alt="Steven Galo" fill sizes={sizes} className="object-cover object-top" />
       ) : (
         <div role="img" aria-label="Steven Galo" className="absolute inset-0 grid place-items-center">
           <span
