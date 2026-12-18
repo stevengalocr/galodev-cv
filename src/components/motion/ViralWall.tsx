@@ -6,6 +6,8 @@ import type { Locale } from "@/lib/i18n/config";
 import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 import { cn } from "@/lib/utils/cn";
 
+const COLUMNS = 7;
+
 /**
  * A living wall of my real reels: tilted columns of looping clips drifting up
  * and down, each with its real view count. Pure background — decorative, so it
@@ -72,9 +74,10 @@ export function ViralWall({
     };
   }, [reduced]);
 
-  // five columns, each starting at a different reel so neighbours never match
-  const columns = [0, 3, 6, 1, 4, 7, 2].map((offset) =>
-    Array.from({ length: 4 }, (_, i) => VIRAL_REELS[(offset + i * 2) % VIRAL_REELS.length]),
+  // Deal the reels like cards: each one lives in a single column, so the same
+  // video is never on screen twice. The most watched land first on every column.
+  const columns = Array.from({ length: COLUMNS }, (_, ci) =>
+    VIRAL_REELS.filter((_, i) => i % COLUMNS === ci),
   );
 
   return (
@@ -89,7 +92,9 @@ export function ViralWall({
           <div
             key={ci}
             className={cn(
-              "w-[30vw] max-w-[11rem] shrink-0 sm:w-[11rem]",
+              // vw fills the width with 3/5/7 columns; 14lvh keeps five cards taller
+              // than the screen, so a loop never shows the same reel twice
+              "w-[max(30vw,14lvh)] shrink-0 md:w-[max(19vw,14lvh)] xl:w-[max(14.5vw,14lvh)]",
               ci >= 3 && ci < 5 && "hidden md:block",
               ci >= 5 && "hidden xl:block",
             )}
@@ -144,7 +149,7 @@ function ReelCard({ reel, locale, still }: { reel: ViralReel; locale: Locale; st
           {compactNumber(reel.views, locale)}
         </span>
         <span className="mt-1 block truncate font-mono text-[0.55rem] text-white/60 sm:text-[0.62rem]">
-          {reel.account}
+          @galodevcr
         </span>
       </figcaption>
     </figure>

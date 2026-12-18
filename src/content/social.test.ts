@@ -21,7 +21,10 @@ describe("social data", () => {
     expect(new Set(VIRAL_REELS.map((r) => r.slug)).size).toBe(VIRAL_REELS.length);
   });
   it("sums the series on the wall", () => {
-    expect(SERIES_VIEWS).toBe(564548);
+    expect(SERIES_VIEWS).toBe(693892);
+  });
+  it("has enough different reels for seven columns of five", () => {
+    expect(new Set(VIRAL_REELS.map((r) => r.url)).size).toBe(35);
   });
   it("sums the automated channels", () => {
     expect(AUTOMATED_VIEWS.value).toBe(51997);
