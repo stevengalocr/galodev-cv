@@ -2,11 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import createGlobe from "cobe";
-import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 
 const COSTA_RICA: [number, number] = [9.93, -84.08];
 
-/** "From Costa Rica to the world": arcs shipping software outward. */
 const GOLD: [number, number, number] = [1, 0.76, 0.32];
 const CYAN: [number, number, number] = [0.35, 0.85, 1];
 
@@ -21,159 +19,186 @@ const ARCS: { to: [number, number]; color: [number, number, number] }[] = [
   { to: [35.68, 139.69], color: CYAN }, // Tokyo
 ];
 
+/** Resting view: Costa Rica facing front, the Americas around it. */
+const REST = { phi: -0.1, theta: 0.22 };
+const THETA_MIN = -0.5;
+const THETA_MAX = 0.9;
+/** Globe radius as a fraction of the canvas side (cobe draws it at 0.8 of the half). */
+const RADIUS = 0.4;
+
 /**
- * Interactive dotted 3D Earth (cobe v2, ~5 kB WebGL). Auto-rotates, can be
- * dragged ("walk the world") with inertia, pulses a marker on Costa Rica and
- * ships golden arcs from it to the world. Under reduced-motion it doesn't
- * spin on its own but stays draggable.
+ * Dotted 3D Earth (cobe v2, ~5 kB WebGL). It stands still: it only turns when
+ * somebody drags it, follows the finger 1:1, and glides to a stop on release.
+ *
+ * Nothing is drawn at rest. A frame is rendered only while the planet is
+ * actually turning, so it costs nothing while the page is being read.
  */
 export function Globe({
   className,
-  onReady,
+  onLive,
 }: {
   className?: string;
-  onReady?: () => void;
+  /** true once the live canvas can replace the still; false if WebGL is lost. */
+  onLive?: (live: boolean) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const reduced = usePrefersReducedMotion();
-
-  const onReadyRef = useRef(onReady);
-  onReadyRef.current = onReady;
-  const pointerStart = useRef<number | null>(null);
-  const dragOffset = useRef(0);
-  const dragVelocity = useRef(0);
+  const onLiveRef = useRef(onLive);
+  onLiveRef.current = onLive;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    // WebGL setup (shader compile, 12–16k map points) is the heaviest thing on
-    // the page: start it only once the browser is idle after the first paint.
-    // A still of this exact first frame covers the wait (see HeroCosmos).
     let cancelled = false;
     let teardown: (() => void) | undefined;
+
     const start = () => {
       if (cancelled) return;
-
-      let phi = 0.9; // Americas facing front
+      const view = { ...REST };
+      const vel = { phi: 0, theta: 0 }; // rad per ms
       let width = canvas.offsetWidth;
       let raf = 0;
-      const isMobile = window.innerWidth < 768;
-      // never render more pixels than the screen shows (and never above 2x)
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let last = 0;
+      let drag: { id: number; x: number; y: number; t: number } | null = null;
 
       const globe = createGlobe(canvas, {
-        devicePixelRatio: dpr,
-        width: width * dpr,
-        height: width * dpr,
-        phi,
-        theta: 0.22,
+        // cobe multiplies width/height by this itself: pass CSS pixels below.
+        // Small planets get 3x so they are as crisp as the still.
+        devicePixelRatio: width < 320 ? 3 : 2,
+        width,
+        height: width,
+        ...view,
         dark: 1,
         diffuse: 1.5,
-        mapSamples: isMobile ? 12000 : 16000,
+        mapSamples: 16000,
         mapBrightness: 7,
         // brand sky: indigo oceans, lit continents, a blue atmosphere
         baseColor: [0.36, 0.5, 1],
         markerColor: GOLD,
         glowColor: [0.16, 0.24, 0.72],
-        markers: [{ location: COSTA_RICA, size: 0.1 }],
+        markers: [{ location: COSTA_RICA, size: 0.07 }],
         arcs: ARCS.map((a) => ({ from: COSTA_RICA, to: a.to, color: a.color })),
         arcWidth: 0.5,
         arcHeight: 0.42,
       });
 
-      const onResize = () => {
-        width = canvas.offsetWidth;
-        globe.update({ width: width * dpr, height: width * dpr });
+      // The still stays on until the first turn: the swap happens inside the
+      // movement, with the same view, so nobody sees it.
+      let live = false;
+      const goLive = () => {
+        if (live) return;
+        live = true;
+        canvas.style.opacity = "1";
+        onLiveRef.current?.(true);
       };
-      window.addEventListener("resize", onResize);
 
-      // draw only while the planet is on screen: WebGL off-screen is wasted scroll budget
-      let onScreen = true;
-      const io = new IntersectionObserver(([e]) => {
-        onScreen = e.isIntersecting;
-      });
-      io.observe(canvas);
+      const turn = (dPhi: number, dTheta: number) => {
+        view.phi += dPhi;
+        view.theta = Math.min(THETA_MAX, Math.max(THETA_MIN, view.theta + dTheta));
+      };
 
-      // Motion is driven by elapsed time, not by frame count: a slow or skipped
-      // frame never makes the planet jump or crawl, it just lands where it should.
-      let last = 0;
-      let frames = 0;
-      const loop = (now: number) => {
-        const dt = last ? Math.min(now - last, 64) / 16.667 : 1;
+      const frame = (now: number) => {
+        raf = 0;
+        const dt = last ? Math.min(now - last, 64) : 16;
         last = now;
-        if (!document.hidden && onScreen) {
-          if (
-            pointerStart.current === null &&
-            Math.abs(dragVelocity.current) > 0.0001
-          ) {
-            dragOffset.current += dragVelocity.current * dt;
-            dragVelocity.current *= Math.pow(0.94, dt); // inertia decay
-          }
-          if (!reduced && pointerStart.current === null) {
-            phi += 0.0032 * dt; // calm self-rotation
-          }
-          globe.update({ phi: phi + dragOffset.current });
-          // a few real frames on screen = shaders compiled, safe to show
-          if (++frames === 4) {
-            canvas.style.opacity = "1";
-            onReadyRef.current?.();
-          }
-        } else {
-          last = 0;
+        if (!drag) {
+          turn(vel.phi * dt, vel.theta * dt);
+          const decay = Math.exp(-dt / 320);
+          vel.phi *= decay;
+          vel.theta *= decay;
         }
-        raf = requestAnimationFrame(loop);
+        globe.update(view);
+        goLive();
+        if (!drag && Math.hypot(vel.phi, vel.theta) > 0.00002) draw();
+        else last = 0;
       };
-      raf = requestAnimationFrame(loop);
+      const draw = () => {
+        if (!raf) raf = requestAnimationFrame(frame);
+      };
+
+      const onDown = (e: PointerEvent) => {
+        if (drag || e.button !== 0) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
+        vel.phi = vel.theta = 0;
+        canvas.setPointerCapture(e.pointerId);
+        canvas.style.cursor = "grabbing";
+      };
+      const onMove = (e: PointerEvent) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const perPx = 1 / (width * RADIUS); // the surface stays under the finger
+        const dPhi = (e.clientX - drag.x) * perPx;
+        const dTheta = (e.clientY - drag.y) * perPx;
+        const dt = Math.max(e.timeStamp - drag.t, 1);
+        vel.phi += (dPhi / dt - vel.phi) * 0.4;
+        vel.theta += (dTheta / dt - vel.theta) * 0.4;
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        drag.t = e.timeStamp;
+        turn(dPhi, dTheta);
+        draw();
+      };
+      const onEnd = (e: PointerEvent) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        // held still before letting go, or the browser took over to scroll: no glide
+        const still = e.type === "pointercancel" || e.timeStamp - drag.t > 80;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (still || reduced) vel.phi = vel.theta = 0;
+        drag = null;
+        canvas.style.cursor = "grab";
+        draw();
+      };
+
+      const ro = new ResizeObserver(() => {
+        if (!canvas.offsetWidth || canvas.offsetWidth === width) return;
+        width = canvas.offsetWidth;
+        globe.update({ width, height: width });
+      });
+      ro.observe(canvas);
+
+      const onVisible = () => {
+        if (live && !document.hidden) draw();
+      };
+      const onLost = () => {
+        live = false;
+        canvas.style.opacity = "0";
+        onLiveRef.current?.(false);
+      };
+
+      canvas.addEventListener("pointerdown", onDown);
+      canvas.addEventListener("pointermove", onMove);
+      canvas.addEventListener("pointerup", onEnd);
+      canvas.addEventListener("pointercancel", onEnd);
+      canvas.addEventListener("webglcontextlost", onLost);
+      document.addEventListener("visibilitychange", onVisible);
 
       teardown = () => {
         cancelAnimationFrame(raf);
-        io.disconnect();
+        ro.disconnect();
+        canvas.removeEventListener("pointerdown", onDown);
+        canvas.removeEventListener("pointermove", onMove);
+        canvas.removeEventListener("pointerup", onEnd);
+        canvas.removeEventListener("pointercancel", onEnd);
+        canvas.removeEventListener("webglcontextlost", onLost);
+        document.removeEventListener("visibilitychange", onVisible);
         globe.destroy();
-        window.removeEventListener("resize", onResize);
       };
     };
 
-    const w = window as Window & {
-      requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-    const idle = w.requestIdleCallback
-      ? w.requestIdleCallback(start, { timeout: 900 })
-      : window.setTimeout(start, 300);
+    // WebGL setup is the heaviest thing on the page: wait until it is idle.
+    const hasIdle = "requestIdleCallback" in window;
+    const idle = hasIdle
+      ? window.requestIdleCallback(start, { timeout: 900 })
+      : setTimeout(start, 300);
     return () => {
       cancelled = true;
-      if (w.cancelIdleCallback) w.cancelIdleCallback(idle);
+      if (hasIdle) window.cancelIdleCallback(idle as number);
       else clearTimeout(idle);
       teardown?.();
     };
-  }, [reduced]);
-
-  // pointer drag → rotate ("walk the earth")
-  const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    pointerStart.current = e.clientX - dragOffset.current * 200;
-    dragVelocity.current = 0;
-    canvasRef.current?.setPointerCapture(e.pointerId);
-    if (canvasRef.current) canvasRef.current.style.cursor = "grabbing";
-  };
-  const onMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (pointerStart.current === null) return;
-    const next = (e.clientX - pointerStart.current) / 200;
-    dragVelocity.current = next - dragOffset.current;
-    dragOffset.current = next;
-  };
-  const endDrag = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    pointerStart.current = null;
-    canvasRef.current?.releasePointerCapture(e.pointerId);
-    if (canvasRef.current) canvasRef.current.style.cursor = "grab";
-  };
+  }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      onPointerDown={onDown}
-      onPointerMove={onMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
       aria-label="Planeta Tierra 3D interactivo con marcador en Costa Rica"
       className={className}
       style={{
@@ -182,7 +207,6 @@ export function Globe({
         cursor: "grab",
         contain: "layout paint size",
         opacity: 0,
-        transition: "opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1)",
         touchAction: "pan-y",
       }}
     />

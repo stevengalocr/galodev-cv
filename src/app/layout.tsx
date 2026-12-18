@@ -36,16 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head>
-        {/* the planet intro plays once per session: mark repeat visits before first paint */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(sessionStorage.getItem('gd-landed'))document.documentElement.classList.add('gd-landed')}catch(e){}",
-          }}
-        />
-      </head>
+    <html lang="es" className={`${sans.variable} ${mono.variable}`}>
       <body className="bg-bg font-sans text-text antialiased">{children}</body>
     </html>
   );
