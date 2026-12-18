@@ -230,3 +230,69 @@ body {
 [data-offscreen="true"] * {
   animation-play-state: paused !important;
 }
+
+/* Planet intro (ShipArrival). Runs from first paint; skipped on repeat visits
+   of the session and under reduced motion. Transform and opacity only. */
+.gd-landed .ship-arrival {
+  display: none;
+}
+.ship-flight {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: ship-flight 1.7s cubic-bezier(0.33, 0, 0.2, 1) forwards;
+}
+@keyframes ship-flight {
+  0% {
+    transform: translate3d(-62vw, -46vw, 0) scale(1.25);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(-20vw, -22vw, 0) scale(0.85);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.12);
+    opacity: 0;
+  }
+}
+.ship-touchdown {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.1);
+  animation: ship-touchdown 0.9s cubic-bezier(0.23, 1, 0.32, 1) 1.55s forwards;
+}
+@keyframes ship-touchdown {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.1);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+.ship-status {
+  opacity: 0;
+  animation: ship-status 1.9s ease-out forwards;
+}
+@keyframes ship-status {
+  20%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ship-arrival {
+    display: none;
+  }
+}

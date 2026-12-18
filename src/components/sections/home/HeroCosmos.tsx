@@ -13,8 +13,6 @@ import { Globe } from "@/components/motion/Globe";
 import { MindRing } from "./HeroMind";
 import { ARRIVAL_MS, ShipArrival } from "@/components/motion/ShipArrival";
 
-/** Whether this page load is the first of the session; decided once per load. */
-let firstVisit: boolean | null = null;
 
 const FIRST = "STEVEN GALO";
 const LAST = "GALODEV";
@@ -52,33 +50,31 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const chipRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
-  // Intro: on the first visit of a session a ship flies in while the globe
-  // warms up out of sight; the planet shows when both the flight is over and
-  // the globe has real frames on screen (capped, so nobody waits on a slow GPU).
-  const [intro, setIntro] = useState(false);
+  // Intro: on the first visit of a session a ship flies in (CSS, from first
+  // paint) while the globe warms up out of sight; the planet shows when both
+  // the flight is over and the globe has real frames on screen (capped, so
+  // nobody waits on a slow GPU).
   const [flown, setFlown] = useState(false);
   const [globeReady, setGlobeReady] = useState(false);
   const landed = flown && globeReady;
 
   useEffect(() => {
-    // decided once per mount (effects may run twice in development)
-    if (firstVisit === null) {
-      try {
-        firstVisit = !sessionStorage.getItem("gd-landed");
-        sessionStorage.setItem("gd-landed", "1");
-      } catch {
-        firstVisit = false;
-      }
-    }
-    const first = firstVisit && !reduced;
+    const root = document.documentElement;
+    const first = !root.classList.contains("gd-landed") && !reduced;
+    try {
+      sessionStorage.setItem("gd-landed", "1");
+    } catch {}
     if (!first) {
+      root.classList.add("gd-landed");
       setFlown(true);
       const cap = setTimeout(() => setGlobeReady(true), 1500);
       return () => clearTimeout(cap);
     }
-    setIntro(true);
-    const a = setTimeout(() => setFlown(true), ARRIVAL_MS);
-    const cap = setTimeout(() => setGlobeReady(true), ARRIVAL_MS + 1600);
+    // the flight began at first paint: wait only for what is left of it
+    const paint = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? performance.now();
+    const left = Math.max(0, ARRIVAL_MS - (performance.now() - paint));
+    const a = setTimeout(() => setFlown(true), left);
+    const cap = setTimeout(() => setGlobeReady(true), left + 1600);
     return () => {
       clearTimeout(a);
       clearTimeout(cap);
@@ -230,7 +226,7 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
             ref={stageRef}
             className="relative mx-auto aspect-square w-[min(76vw,36svh)] sm:w-full sm:max-w-[460px] lg:max-w-[600px] xl:max-w-[660px]"
           >
-            {intro && !landed && <ShipArrival locale={locale} />}
+            {!landed && <ShipArrival locale={locale} />}
             <div
               className={`absolute inset-0 transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.23,1,0.32,1)] ${
                 landed ? "scale-100 opacity-100" : "scale-[0.9] opacity-0"
