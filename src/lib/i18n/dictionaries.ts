@@ -104,7 +104,7 @@ const es: Dict = {
       "Desde 2023 trabajo a diario en repositorios privados de empresa, con Angular, Go, C# y .NET. Ese código es confidencial, por eso no aparece en esta lista.",
     aboutEyebrow: "Quién está detrás",
     contactTitle: "¿Construimos algo juntos?",
-    contactLead: "Disponible para empleo y proyectos freelance.",
+    contactLead: "Disponible para ideas, proyectos y negocios.",
   },
   work: {
     problem: "El problema",
@@ -174,7 +174,7 @@ const en: Dict = {
       "Since 2023 I have worked daily in private company repositories, with Angular, Go, C# and .NET. That code is confidential, so it is not on this list.",
     aboutEyebrow: "Who's behind it",
     contactTitle: "Should we build something?",
-    contactLead: "Open to full-time roles and freelance projects.",
+    contactLead: "Open to ideas, projects and business.",
   },
   work: {
     problem: "The problem",

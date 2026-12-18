@@ -15,7 +15,6 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
               GaloDev
             </span>
           </p>
-          <p className="mt-3 max-w-xs text-sm text-faint">{dict.footer.built}</p>
         </div>
 
         <div className="flex flex-col gap-4 sm:items-end">

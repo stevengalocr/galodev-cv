@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
 
 /** How long the ship takes to reach the planet. The hero waits for this. */
-export const ARRIVAL_MS = 1700;
+export const ARRIVAL_MS = 1100;
 
 /**
  * The intro of the planet: a small ship comes in from deep space along a

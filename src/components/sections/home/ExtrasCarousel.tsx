@@ -1,18 +1,143 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { EXTRA_BUILDS, type ExtraBuild } from "@/content/extras";
 import { ExtraGlyph } from "@/components/ui/ExtraGlyph";
-import { useOffscreenPause } from "@/lib/motion/offscreen";
 import type { Locale } from "@/lib/i18n/config";
 import { resolveBilingual } from "@/lib/i18n/resolve";
+import { usePrefersReducedMotion } from "@/lib/motion/reduced";
+
+/** Auto-glide speed, in px per second. */
+const SPEED = 28;
 
 /**
- * Bots, agents and in-house apps as one row that glides sideways on its own —
- * a glance, not a list. Hover (or a press on touch) holds it still; edges fade
- * into the page. Under reduced motion it becomes a plain swipeable row.
+ * Bots, agents and in-house apps as one row that glides sideways on its own
+ * and can be grabbed: drag with the mouse or swipe with a finger, let go and
+ * it coasts with inertia before picking its own pace back up. The row is two
+ * copies of the list, wrapped seamlessly, so it never runs out.
+ *
+ * Driven by one rAF loop writing a single transform; it sleeps while the row
+ * is off screen. Vertical swipes still scroll the page (touch-action: pan-y).
  */
 export function ExtrasCarousel({ locale }: { locale: Locale }) {
-  const trackRef = useOffscreenPause<HTMLDivElement>();
+  const reduced = usePrefersReducedMotion();
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+
+    let x = 0; // current offset (px, negative = moved left)
+    let velocity = 0; // px/s while coasting after a drag
+    let dragging = false;
+    let hovered = false;
+    let lastPointerX = 0;
+    let lastPointerT = 0;
+    let startX = 0;
+    let moved = 0;
+    let onScreen = true;
+    let raf = 0;
+    let last = performance.now();
+
+    const half = () => track.scrollWidth / 2;
+    // keep the offset inside (-half, 0]: the second copy takes over seamlessly
+    const wrap = (v: number) => {
+      const h = half();
+      if (!h) return v;
+      let r = v % h;
+      if (r > 0) r -= h;
+      return r;
+    };
+    const paint = () => {
+      track.style.transform = `translate3d(${x}px,0,0)`;
+    };
+
+    const loop = (now: number) => {
+      const dt = Math.min(now - last, 64) / 1000;
+      last = now;
+      if (onScreen && !dragging) {
+        if (Math.abs(velocity) > 4) {
+          x += velocity * dt;
+          velocity *= Math.pow(0.05, dt); // coast, then settle
+        } else {
+          velocity = 0;
+          if (!reduced && !hovered) x -= SPEED * dt;
+        }
+        x = wrap(x);
+        paint();
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+
+    const onDown = (e: PointerEvent) => {
+      dragging = true;
+      velocity = 0;
+      startX = lastPointerX = e.clientX;
+      lastPointerT = performance.now();
+      moved = 0;
+      viewport.setPointerCapture(e.pointerId);
+      viewport.style.cursor = "grabbing";
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const now = performance.now();
+      const dx = e.clientX - lastPointerX;
+      x = wrap(x + dx);
+      paint();
+      const dt = Math.max(now - lastPointerT, 1) / 1000;
+      velocity = velocity * 0.6 + (dx / dt) * 0.4;
+      lastPointerX = e.clientX;
+      lastPointerT = now;
+      moved = Math.abs(e.clientX - startX);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!dragging) return;
+      dragging = false;
+      if (performance.now() - lastPointerT > 90) velocity = 0; // held still before letting go
+      velocity = Math.max(-2400, Math.min(2400, velocity));
+      if (viewport.hasPointerCapture(e.pointerId)) viewport.releasePointerCapture(e.pointerId);
+      viewport.style.cursor = "";
+    };
+    // a drag is not a click on whatever was under the finger
+    const onClick = (e: MouseEvent) => {
+      if (moved > 6) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    const onEnter = () => (hovered = true);
+    const onLeave = () => (hovered = false);
+
+    viewport.addEventListener("pointerdown", onDown);
+    viewport.addEventListener("pointermove", onMove);
+    viewport.addEventListener("pointerup", onUp);
+    viewport.addEventListener("pointercancel", onUp);
+    viewport.addEventListener("click", onClick, true);
+    viewport.addEventListener("mouseenter", onEnter);
+    viewport.addEventListener("mouseleave", onLeave);
+
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      last = performance.now();
+    });
+    io.observe(viewport);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      viewport.removeEventListener("pointerdown", onDown);
+      viewport.removeEventListener("pointermove", onMove);
+      viewport.removeEventListener("pointerup", onUp);
+      viewport.removeEventListener("pointercancel", onUp);
+      viewport.removeEventListener("click", onClick, true);
+      viewport.removeEventListener("mouseenter", onEnter);
+      viewport.removeEventListener("mouseleave", onLeave);
+    };
+  }, [reduced]);
+
   return (
     <div className="mt-8 sm:mt-12">
       <p className="mono-label flex items-center gap-2">
@@ -22,8 +147,11 @@ export function ExtrasCarousel({ locale }: { locale: Locale }) {
           : `Plus: ${EXTRA_BUILDS.length} bots and apps`}
       </p>
 
-      <div ref={trackRef} className="group relative -mx-5 mt-4 overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:-mx-8 motion-reduce:overflow-x-auto">
-        <ul className="flex w-max motion-safe:[animation:extras-marquee_55s_linear_infinite] group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused]">
+      <div
+        ref={viewportRef}
+        className="relative -mx-5 mt-4 cursor-grab select-none overflow-hidden py-3 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)] [touch-action:pan-y] sm:-mx-8"
+      >
+        <ul ref={trackRef} className="flex w-max will-change-transform">
           {[...EXTRA_BUILDS, ...EXTRA_BUILDS].map((b, i) => (
             <ExtraCard key={b.name + i} build={b} locale={locale} ghost={i >= EXTRA_BUILDS.length} />
           ))}
@@ -35,30 +163,29 @@ export function ExtrasCarousel({ locale }: { locale: Locale }) {
 
 function ExtraCard({ build: b, locale, ghost }: { build: ExtraBuild; locale: Locale; ghost: boolean }) {
   return (
-    <li aria-hidden={ghost || undefined} className="w-[15.5rem] shrink-0 pl-4 sm:w-[17.5rem] sm:pl-5">
+    <li aria-hidden={ghost || undefined} className="flex w-[16.5rem] shrink-0 pl-4 sm:w-[18rem] sm:pl-5">
       <article
-        style={{ ["--tone" as string]: b.tone }}
-        className="relative h-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c14]/90 p-4 transition-colors duration-300 hover:border-white/20"
+        style={{
+          ["--tone" as string]: b.tone,
+          // glow painted as a gradient, not a blurred layer: clips cleanly to the
+          // rounded corners on every browser and costs nothing to composite
+          backgroundImage: `radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, ${b.tone} 16%, transparent), transparent 55%)`,
+        }}
+        className="relative flex w-full flex-col rounded-2xl border border-white/[0.08] bg-[#0b0c14] p-4 transition-colors duration-300 hover:border-white/20"
       >
-        {/* soft brand glow in the corner */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-25 blur-2xl"
-          style={{ background: "var(--tone)" }}
-        />
-        <div className="relative flex items-center gap-3" style={{ color: "var(--tone)" }}>
+        <div className="flex items-center gap-3" style={{ color: "var(--tone)" }}>
           <ExtraGlyph icon={b.icon} className="h-10 w-10 shrink-0" />
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-semibold text-text">{b.name}</h3>
-            <p className="font-mono text-[0.6rem] uppercase tracking-wide" style={{ color: "var(--tone)" }}>
+            <h3 className="text-pretty text-sm font-semibold leading-tight text-text">{b.name}</h3>
+            <p className="mt-0.5 font-mono text-[0.6rem] uppercase tracking-wide" style={{ color: "var(--tone)" }}>
               {resolveBilingual(b.kind, locale)}
             </p>
           </div>
         </div>
-        <p className="relative mt-3 line-clamp-2 text-pretty text-[0.8rem] leading-snug text-muted">
+        <p className="mt-3 flex-1 text-pretty text-[0.8rem] leading-snug text-muted">
           {resolveBilingual(b.what, locale)}
         </p>
-        <p className="relative mt-3 font-mono text-[0.62rem] text-faint">{b.tech}</p>
+        <p className="mt-3 font-mono text-[0.62rem] text-faint">{b.tech}</p>
       </article>
     </li>
   );

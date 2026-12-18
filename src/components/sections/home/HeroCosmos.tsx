@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Globe } from "@/components/motion/Globe";
 import { MindRing } from "./HeroMind";
-import { ARRIVAL_MS, ShipArrival } from "@/components/motion/ShipArrival";
+import { ShipArrival } from "@/components/motion/ShipArrival";
 
 
 const FIRST = "STEVEN GALO";
@@ -50,36 +50,17 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const chipRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
-  // Intro: on the first visit of a session a ship flies in (CSS, from first
-  // paint) while the globe warms up out of sight; the planet shows when both
-  // the flight is over and the globe has real frames on screen (capped, so
-  // nobody waits on a slow GPU).
-  const [flown, setFlown] = useState(false);
-  const [globeReady, setGlobeReady] = useState(false);
-  const landed = flown && globeReady;
+  // The planet is on screen from the first paint as a still of its first
+  // frame; the live WebGL globe starts once the page is idle and fades in on
+  // top of it, so nobody waits and nothing hitches. The ship (first visit of
+  // the session, pure CSS) is a flourish over a planet that is already there.
+  const [globeLive, setGlobeLive] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const first = !root.classList.contains("gd-landed") && !reduced;
     try {
       sessionStorage.setItem("gd-landed", "1");
     } catch {}
-    if (!first) {
-      root.classList.add("gd-landed");
-      setFlown(true);
-      const cap = setTimeout(() => setGlobeReady(true), 1500);
-      return () => clearTimeout(cap);
-    }
-    // the flight began at first paint: wait only for what is left of it
-    const paint = performance.getEntriesByName("first-contentful-paint")[0]?.startTime ?? performance.now();
-    const left = Math.max(0, ARRIVAL_MS - (performance.now() - paint));
-    const a = setTimeout(() => setFlown(true), left);
-    const cap = setTimeout(() => setGlobeReady(true), left + 1600);
-    return () => {
-      clearTimeout(a);
-      clearTimeout(cap);
-    };
-  }, [reduced]);
+  }, []);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -163,8 +144,8 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
               {FIRST.split("").map((ch, i) => (
                 <motion.span
                   key={i}
-                  initial={reduced ? false : { opacity: 0, y: "0.4em", filter: "blur(8px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={reduced ? false : { opacity: 0, y: "0.4em" }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, ease: EASE.out, delay: 0.08 + i * 0.04 }}
                   className="inline-block"
                 >
@@ -180,8 +161,8 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
               {LAST.split("").map((ch, i) => (
                 <motion.span
                   key={i}
-                  initial={reduced ? false : { opacity: 0, y: "0.4em", filter: "blur(14px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={reduced ? false : { opacity: 0, y: "0.4em" }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, ease: EASE.out, delay: 0.5 + i * 0.07 }}
                   className="inline-block"
                 >
@@ -226,12 +207,8 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
             ref={stageRef}
             className="relative mx-auto aspect-square w-[min(76vw,36svh)] sm:w-full sm:max-w-[460px] lg:max-w-[600px] xl:max-w-[660px]"
           >
-            {!landed && <ShipArrival locale={locale} />}
-            <div
-              className={`absolute inset-0 transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                landed ? "scale-100 opacity-100" : "scale-[0.9] opacity-0"
-              }`}
-            >
+            <ShipArrival locale={locale} />
+            <div className="planet-in absolute inset-0">
             {/* atmosphere: a wide brand-coloured halo behind the planet */}
             <div
               aria-hidden
@@ -269,7 +246,17 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
 
             {/* globe (z-2), satellites swap z 1↔3 around it */}
             <div className="absolute inset-[5%] z-[2]">
-              <Globe onReady={() => setGlobeReady(true)} />
+              {/* first frame as a still: visible at first paint, gone once the live globe is in */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/globe-poster.webp"
+                alt=""
+                aria-hidden
+                fetchPriority="high"
+                decoding="async"
+                className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity delay-700 duration-500 ${globeLive ? "opacity-0" : "opacity-100"}`}
+              />
+              <Globe onReady={() => setGlobeLive(true)} />
               {/* rim light on the lit side + soft shade on the far side: gives the sphere volume */}
               <div
                 aria-hidden
