@@ -1,6 +1,8 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { HOME_SEO, pageMetadata } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { AuroraBackground } from "@/components/motion/AuroraBackground";
 import { CursorGlow } from "@/components/motion/CursorGlow";
@@ -10,6 +12,15 @@ import { Footer } from "@/components/chrome/Footer";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return isLocale(locale) ? pageMetadata({ locale, ...HOME_SEO[locale] }) : {};
 }
 
 export default async function LocaleLayout({

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Sora, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -16,23 +16,14 @@ const mono = JetBrains_Mono({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
+// Titles, descriptions and share images are set per page and language: see lib/seo.
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Steven · Full-stack engineer — GaloDev",
-    template: "%s · Steven — GaloDev",
-  },
-  description:
-    "Full-stack engineer. I design and build SaaS products end to end — architecture, frontend, backend, database and security. Six real products in production.",
-  openGraph: {
-    type: "website",
-    title: "Steven · Full-stack engineer — GaloDev",
-    description:
-      "Six real products, built solo. Architecture, security and engineering depth.",
-    images: ["/og/default.png"], // ASSET: see ASSETS-TODO.md
-  },
-  twitter: { card: "summary_large_image" },
+  applicationName: "GaloDev",
+  title: "Steven Galo | GaloDev",
 };
+
+export const viewport: Viewport = { themeColor: "#08090f", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

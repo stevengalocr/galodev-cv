@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AUTOMATED_VIEWS, VIRAL_REELS, compactNumber } from "./social";
+import { AUTOMATED_VIEWS, SERIES_VIEWS, VIRAL_REELS, compactNumber } from "./social";
 
 describe("compactNumber", () => {
   it("groups small numbers per locale", () => {
@@ -19,6 +19,9 @@ describe("social data", () => {
     const views = VIRAL_REELS.map((r) => r.views);
     expect([...views].sort((a, b) => b - a)).toEqual(views);
     expect(new Set(VIRAL_REELS.map((r) => r.slug)).size).toBe(VIRAL_REELS.length);
+  });
+  it("sums the series on the wall", () => {
+    expect(SERIES_VIEWS).toBe(564548);
   });
   it("sums the automated channels", () => {
     expect(AUTOMATED_VIEWS.value).toBe(51997);

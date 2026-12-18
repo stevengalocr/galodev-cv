@@ -1,21 +1,33 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Download, Instagram } from "lucide-react";
+import { Instagram } from "lucide-react";
 import { locales, isLocale, type Locale, type Bilingual } from "@/lib/i18n/config";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { resolveBilingual } from "@/lib/i18n/resolve";
 import { CONTACT, PERSON } from "@/lib/site";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Chip } from "@/components/ui/Chip";
-import { Button } from "@/components/ui/Button";
 import { Portrait } from "@/components/ui/Portrait";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = { title: "About" };
+const SEO = {
+  es: { title: "Sobre mí · Steven Galo | GaloDev", description: "Ingeniero en sistemas de Costa Rica: seis años construyendo software, seis productos propios en producción y una comunidad de programadores." },
+  en: { title: "About · Steven Galo | GaloDev", description: "Systems engineer from Costa Rica: six years building software, six products of my own in production and a community of developers." },
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return isLocale(locale) ? pageMetadata({ locale, path: "/about", ...SEO[locale] }) : {};
+}
 
 const BIO: Record<Locale, string[]> = {
   es: [
@@ -224,15 +236,6 @@ export default async function AboutPage({
               <p className="text-pretty text-lg text-muted">{p}</p>
             </Reveal>
           ))}
-          <Reveal delay={0.15}>
-            <div className="flex flex-wrap items-center gap-3 pt-4">
-              <Button href={CONTACT.cv} external variant="ghost">
-                <Download className="h-4 w-4" />
-                {dict.cta.downloadCv}
-              </Button>
-              <span className="font-mono text-xs text-faint">ASSET: /cv.pdf</span>
-            </div>
-          </Reveal>
         </div>
       </div>
 

@@ -54,18 +54,24 @@ export interface ViralReel {
   url: string;
 }
 
-/** The most-watched reel clips, each with its real view count. */
+/**
+ * "Página que todo programador debería conocer": the series that built the
+ * community, filmed by me. Instagram API views, cut of 18 Dec 2026.
+ */
 export const VIRAL_REELS: ViralReel[] = [
-  { slug: "gota", account: "@galodevcr", hook: "Tu celular empezó con una gota de estaño", views: 3095, url: "https://www.instagram.com/reel/DfnvIe-gcDF/" },
-  { slug: "bostezo", account: "@iadatos", hook: "Intenta no bostezar mientras ves esto", views: 2586, url: "https://www.instagram.com/reel/Df2V07FlEC7/" },
-  { slug: "patrulla", account: "@galogta6", hook: "¿El patrullero de GTA 5 volvió en GTA 6?", views: 1767, url: "https://www.instagram.com/reel/DgK1PTeB2FW/" },
-  { slug: "serpiente", account: "@galogta6", hook: "Una serpiente gigante en el maletero", views: 1648, url: "https://www.instagram.com/reel/DgD3RoNvCtG/" },
-  { slug: "penal", account: "@iadatos", hook: "¿En un penal te tiras o te quedas quieto?", views: 1547, url: "https://www.instagram.com/reel/Df68B7zDU3u/" },
-  { slug: "outlook", account: "@galodevcr", hook: "Outlook se cayó casi 18 horas", views: 1498, url: "https://www.instagram.com/reel/DfsgDWpjY7R/" },
-  { slug: "alien", account: "@galogta6", hook: "Un alien congelado bajo un puente", views: 1489, url: "https://www.instagram.com/reel/DgkV7QxPTt8/" },
-  { slug: "ojo", account: "@iadatos", hook: "Uno de tus ojos manda sobre el otro", views: 1432, url: "https://www.instagram.com/reel/Dg7qGLHP1aQ/" },
-  { slug: "starship", account: "@galodevcr", hook: "Volvió del espacio y la agarraron en el aire", views: 1339, url: "https://www.instagram.com/reel/DfxyeXTjMS1/" },
+  { slug: "pagina-1", account: "@galodevcr", hook: "v0.dev", views: 238938, url: "https://www.instagram.com/reel/C91LCVDgVzT/" },
+  { slug: "pagina-2", account: "@galodevcr", hook: "Refactoring.guru", views: 113288, url: "https://www.instagram.com/reel/DASGFtLg7Ka/" },
+  { slug: "pagina-3", account: "@galodevcr", hook: "Lab.reaal.me", views: 48534, url: "https://www.instagram.com/reel/C9lksNOgKZK/" },
+  { slug: "pagina-4", account: "@galodevcr", hook: "Splide", views: 43508, url: "https://www.instagram.com/reel/C9JORkYs0RH/" },
+  { slug: "pagina-5", account: "@galodevcr", hook: "HTML Cheat Sheet", views: 41454, url: "https://www.instagram.com/reel/DFRXOb1tctF/" },
+  { slug: "pagina-6", account: "@galodevcr", hook: "CSS-Tricks", views: 22271, url: "https://www.instagram.com/reel/DAkHYp-AVy2/" },
+  { slug: "pagina-7", account: "@galodevcr", hook: "SQL Practice", views: 21127, url: "https://www.instagram.com/reel/C9Gp8H2squT/" },
+  { slug: "pagina-8", account: "@galodevcr", hook: "learn-anything.xyz", views: 17875, url: "https://www.instagram.com/reel/C-HEWp7gjzQ/" },
+  { slug: "pagina-9", account: "@galodevcr", hook: "OverAPI", views: 17553, url: "https://www.instagram.com/reel/DCk6KOkARSd/" },
 ];
+
+/** Total views of the series on the wall. */
+export const SERIES_VIEWS = VIRAL_REELS.reduce((sum, r) => sum + r.views, 0);
 
 /** "35,8 mil" / "35.8k" — compact, locale-aware. */
 export function compactNumber(n: number, locale: "es" | "en"): string {

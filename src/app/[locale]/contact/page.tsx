@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Mail, Linkedin, Instagram } from "lucide-react";
 import { locales, isLocale } from "@/lib/i18n/config";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { CONTACT } from "@/lib/site";
 import { Reveal } from "@/components/motion/Reveal";
@@ -11,7 +12,19 @@ export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export const metadata: Metadata = { title: "Contact" };
+const SEO = {
+  es: { title: "Hablemos · Steven Galo | GaloDev", description: "¿Una idea, un proyecto o un negocio? Escríbeme y lo vemos juntos, sin compromiso." },
+  en: { title: "Let's talk · Steven Galo | GaloDev", description: "An idea, a project or a business? Write to me and let's look at it together, no strings attached." },
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return isLocale(locale) ? pageMetadata({ locale, path: "/contact", ...SEO[locale] }) : {};
+}
 
 export default async function ContactPage({
   params,

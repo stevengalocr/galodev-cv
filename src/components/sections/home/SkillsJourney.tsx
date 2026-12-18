@@ -10,7 +10,7 @@ import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ViralWall } from "@/components/motion/ViralWall";
-import { AUTOMATED_VIEWS, SOCIAL_ACCOUNTS, compactNumber } from "@/content/social";
+import { SERIES_VIEWS, SOCIAL_ACCOUNTS, VIRAL_REELS, compactNumber } from "@/content/social";
 
 /** A floating background skill word: position (%), visual weight, tint. */
 interface FloatingSkill {
@@ -147,18 +147,18 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
       {/* the reels that brought the audience, drifting behind the path */}
       {/* wall + veils dissolve into the stars at both ends: no hard edge */}
       <div className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_80%,transparent)]">
-        <ViralWall locale={locale} intensity={0.6} />
+        <ViralWall locale={locale} intensity={0.8} />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,9,15,0.5)_0%,rgba(8,9,15,0.8)_30%,rgba(8,9,15,0.86)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,9,15,0.4)_0%,rgba(8,9,15,0.56)_30%,rgba(8,9,15,0.64)_100%)]"
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,15,0.75),rgba(8,9,15,0.2)_60%,rgba(8,9,15,0.55))]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,15,0.5),rgba(8,9,15,0.1)_60%,rgba(8,9,15,0.2))]"
         />
       </div>
 
-      <div className="mx-auto max-w-page">
+      <div className="mx-auto max-w-page [text-shadow:0_0_14px_rgba(8,9,15,0.9)]">
         <SectionHeading
           eyebrow={dict.home.skillsEyebrow}
           title={dict.home.skillsTitle}
@@ -170,9 +170,9 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
           <ul className="mt-5 flex flex-wrap gap-1.5 font-mono text-[0.66rem] sm:mt-6 sm:gap-2 sm:text-xs">
             <li className="flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0c14]/85 px-2.5 py-1 text-text sm:px-3 sm:py-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d6d] shadow-[0_0_10px_#ff4d6d] motion-safe:animate-pulse" />
-              {compactNumber(AUTOMATED_VIEWS.value, locale)} {locale === "es" ? "vistas" : "views"}
+              {compactNumber(SERIES_VIEWS, locale)} {locale === "es" ? "vistas" : "views"}
               <span className="hidden text-muted sm:inline">
-                {locale === "es" ? `en ${AUTOMATED_VIEWS.reels} reels` : `over ${AUTOMATED_VIEWS.reels} reels`}
+                {locale === "es" ? `en ${VIRAL_REELS.length} videos` : `over ${VIRAL_REELS.length} videos`}
               </span>
             </li>
             {SOCIAL_ACCOUNTS.map((a) => (

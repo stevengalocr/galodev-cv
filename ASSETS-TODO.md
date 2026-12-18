@@ -10,26 +10,13 @@ puede aportar.
 
 | Archivo | Dónde se enlaza | Nota |
 |---|---|---|
-| `public/cv.pdf` | Botón "Descargar CV" en **/about** y CTA final de la home | PDF, idealmente una versión ES y, si quieres, EN. Por ahora el botón apunta a `/cv.pdf`. Si haces dos, dime y agrego toggle por idioma. |
+| `public/cv.pdf` | Botón "Descargar CV" en **/about** y CTA final de la home | PDF, idealmente una versión ES y, si quieres, EN. El botón se quitó hasta tener el archivo. Si haces dos, dime y agrego toggle por idioma. |
 
 ---
 
-## 2. Open Graph (previsualización al compartir el link)
+## 2. Open Graph e íconos
 
-Imágenes **1200×630 px**. Aparecen cuando compartes el link en WhatsApp, LinkedIn, X, etc.
-
-| Archivo | Para qué link |
-|---|---|
-| `public/og/default.png` | Home / general |
-| `public/og/seltter.png` | /work/seltter |
-| `public/og/datfud.png` | /work/datfud |
-| `public/og/bilbildin.png` | /work/bilbildin |
-| `public/og/coindev.png` | /work/coindev |
-
-> Si no las subes, el sitio funciona igual; solo el preview social saldrá sin imagen.
-> Puedo generarlas con la estética "dark technical" del sitio si quieres.
-
----
+Listos (18 dic 2026): `public/og/*.jpg`, `src/app/favicon.ico`, `icon.svg`, `apple-icon.png`, `public/icons/`. Los textos por página viven en `src/lib/seo.ts`.
 
 ## 3. Favicon / PWA (opcional, recomendado)
 
