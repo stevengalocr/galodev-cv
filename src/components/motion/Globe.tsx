@@ -2,22 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import createGlobe from "cobe";
-
-const COSTA_RICA: [number, number] = [9.93, -84.08];
+import { cn } from "@/lib/utils/cn";
+import { drawRoutes } from "./globe-routes";
 
 const GOLD: [number, number, number] = [1, 0.76, 0.32];
-const CYAN: [number, number, number] = [0.35, 0.85, 1];
-
-/** "From Costa Rica to the world": arcs shipping software outward. */
-const ARCS: { to: [number, number]; color: [number, number, number] }[] = [
-  { to: [40.71, -74.0], color: GOLD }, // New York
-  { to: [19.43, -99.13], color: CYAN }, // Mexico City
-  { to: [4.71, -74.07], color: CYAN }, // Bogotá
-  { to: [-23.55, -46.63], color: GOLD }, // São Paulo
-  { to: [40.42, -3.7], color: CYAN }, // Madrid
-  { to: [51.51, -0.13], color: GOLD }, // London
-  { to: [35.68, 139.69], color: CYAN }, // Tokyo
-];
 
 /** Resting view: Costa Rica facing front, the Americas around it. */
 const REST = { phi: -0.1, theta: 0.22 };
@@ -43,12 +31,14 @@ export function Globe({
   onLive?: (live: boolean) => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const routesRef = useRef<HTMLCanvasElement>(null);
   const onLiveRef = useRef(onLive);
   onLiveRef.current = onLive;
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const routes = routesRef.current;
+    if (!canvas || !routes) return;
     let cancelled = false;
     let teardown: (() => void) | undefined;
 
@@ -76,11 +66,17 @@ export function Globe({
         baseColor: [0.36, 0.5, 1],
         markerColor: GOLD,
         glowColor: [0.16, 0.24, 0.72],
-        markers: [{ location: COSTA_RICA, size: 0.07 }],
-        arcs: ARCS.map((a) => ({ from: COSTA_RICA, to: a.to, color: a.color })),
-        arcWidth: 0.5,
-        arcHeight: 0.2,
       });
+
+      // Costa Rica and its routes go on their own layer (see globe-routes.ts)
+      const ctx = routes.getContext("2d");
+      const fitRoutes = () => {
+        const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), width < 320 ? 2 : 1.5);
+        routes.width = routes.height = Math.round(width * dpr);
+        ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      fitRoutes();
+      let clock = 0;
 
       // The still stays on until the first turn: the swap happens inside the
       // movement, with the same view, so nobody sees it.
@@ -88,7 +84,7 @@ export function Globe({
       const goLive = () => {
         if (live) return;
         live = true;
-        canvas.style.opacity = "1";
+        canvas.style.opacity = routes.style.opacity = "1";
         onLiveRef.current?.(true);
       };
 
@@ -111,9 +107,12 @@ export function Globe({
           vel.phi = cruise + (vel.phi - cruise) * decay;
           vel.theta *= decay;
         }
+        clock += dt;
         globe.update(view);
+        if (ctx) drawRoutes(ctx, width, RADIUS, view, cruise ? clock : null);
         goLive();
-        if (!drag && onScreen && Math.hypot(vel.phi, vel.theta) > 0.00002) draw();
+        // with motion on, the lights keep travelling even while the globe is held
+        if (onScreen && (cruise || (!drag && Math.hypot(vel.phi, vel.theta) > 0.00002))) draw();
         else last = 0;
       };
       const draw = () => {
@@ -155,6 +154,8 @@ export function Globe({
         if (!canvas.offsetWidth || canvas.offsetWidth === width) return;
         width = canvas.offsetWidth;
         globe.update({ width, height: width });
+        fitRoutes();
+        if (live) draw();
       });
       ro.observe(canvas);
 
@@ -176,7 +177,7 @@ export function Globe({
       };
       const onLost = () => {
         live = false;
-        canvas.style.opacity = "0";
+        canvas.style.opacity = routes.style.opacity = "0";
         onLiveRef.current?.(false);
       };
 
@@ -216,18 +217,25 @@ export function Globe({
   }, []);
 
   return (
-    <canvas
-      ref={canvasRef}
-      aria-label="Planeta Tierra 3D interactivo con marcador en Costa Rica"
-      className={className}
-      style={{
-        width: "100%",
-        height: "100%",
-        cursor: "grab",
-        contain: "layout paint size",
-        opacity: 0,
-        touchAction: "pan-y",
-      }}
-    />
+    <div className={cn("relative h-full w-full", className)}>
+      <canvas
+        ref={canvasRef}
+        aria-label="Planeta Tierra 3D interactivo con rutas desde Costa Rica"
+        style={{
+          width: "100%",
+          height: "100%",
+          cursor: "grab",
+          contain: "layout paint size",
+          opacity: 0,
+          touchAction: "pan-y",
+        }}
+      />
+      <canvas
+        ref={routesRef}
+        aria-hidden
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        style={{ opacity: 0 }}
+      />
+    </div>
   );
 }
