@@ -15,6 +15,8 @@ import { resolveBilingual } from "@/lib/i18n/resolve";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dict } from "@/lib/i18n/dictionaries";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { EXTRA_BUILDS } from "@/content/extras";
+import { ExtrasCarousel } from "./ExtrasCarousel";
 
 const MONTHS: Record<Locale, string[]> = {
   es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
@@ -22,7 +24,7 @@ const MONTHS: Record<Locale, string[]> = {
 };
 
 const STATS: { value: string; label: Record<Locale, string> }[] = [
-  { value: String(BUILD_LOG.length), label: { es: "proyectos", en: "projects" } },
+  { value: String(BUILD_LOG.length + EXTRA_BUILDS.length), label: { es: "proyectos", en: "projects" } },
   {
     value: String(BUILD_LOG.filter((e) => e.product).length),
     label: { es: "productos en producción", en: "products in production" },
@@ -31,7 +33,7 @@ const STATS: { value: string; label: Record<Locale, string> }[] = [
 ];
 
 /** On phones the log opens with this many rows; the rest sit behind a toggle. */
-const MOBILE_PREVIEW = 6;
+const MOBILE_PREVIEW = 4;
 
 /**
  * "Bitácora": every build since the first repository, as a commit-log style
@@ -44,7 +46,7 @@ export function BuildLog({ locale, dict }: { locale: Locale; dict: Dict }) {
   let row = 0;
 
   return (
-    <section id="log" className="relative scroll-mt-24 px-5 pb-4 pt-16 sm:px-8 sm:pb-12 sm:pt-32">
+    <section id="log" className="relative scroll-mt-24 px-5 pb-4 pt-14 sm:px-8 sm:pb-12 sm:pt-24">
       <div className="mx-auto max-w-page">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
@@ -73,7 +75,9 @@ export function BuildLog({ locale, dict }: { locale: Locale; dict: Dict }) {
           </div>
         </div>
 
-        <div className="mt-10 space-y-10 sm:mt-16 sm:space-y-12">
+        <ExtrasCarousel locale={locale} />
+
+        <div className="mt-10 space-y-10 sm:mt-14 sm:space-y-12">
           {years.map(({ year, entries }) => {
             const firstRow = row;
             row += entries.length;

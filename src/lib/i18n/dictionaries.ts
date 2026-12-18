@@ -81,7 +81,7 @@ const es: Dict = {
   },
   home: {
     role: "Ingeniero full-stack",
-    heroOrigin: "Desde Costa Rica al mundo.",
+    heroOrigin: "Ideas que llegan a producción.",
     heroLead:
       "Diseño y construyo productos SaaS de extremo a extremo: arquitectura, frontend, backend, base de datos y seguridad.",
     stackEyebrow: "Herramientas del día a día",
@@ -96,7 +96,7 @@ const es: Dict = {
     logEyebrow: "Bitácora",
     logTitle: "Todo lo que he construido",
     logLead:
-      "Del primer HTML a seis productos en producción. Tomado de mi historial en GitHub.",
+      "Del primer HTML a seis productos en producción, más los bots y automatizaciones que los mueven.",
     logMore: "Ver los {n} proyectos",
     logLess: "Ver menos",
     logPrivateTitle: "+3 años de trabajo empresarial que no se ve aquí",
@@ -151,7 +151,7 @@ const en: Dict = {
   },
   home: {
     role: "Full-stack engineer",
-    heroOrigin: "From Costa Rica to the world.",
+    heroOrigin: "Ideas that make it to production.",
     heroLead:
       "I design and build SaaS products end to end: architecture, frontend, backend, database and security.",
     stackEyebrow: "Daily tools",
@@ -166,7 +166,7 @@ const en: Dict = {
     logEyebrow: "Build log",
     logTitle: "Everything I have built",
     logLead:
-      "From the first HTML to six products in production. Taken from my GitHub history.",
+      "From the first HTML to six products in production, plus the bots and automations that run them.",
     logMore: "See all {n} projects",
     logLess: "Show less",
     logPrivateTitle: "3+ years of enterprise work you cannot see here",

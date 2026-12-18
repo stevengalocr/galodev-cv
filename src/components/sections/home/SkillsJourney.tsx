@@ -9,6 +9,8 @@ import { EASE } from "@/lib/motion/easings";
 import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ViralWall } from "@/components/motion/ViralWall";
+import { AUTOMATED_VIEWS, SOCIAL_ACCOUNTS, compactNumber } from "@/content/social";
 
 /** A floating background skill word: position (%), visual weight, tint. */
 interface FloatingSkill {
@@ -141,7 +143,18 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
   const lineScale = useSpring(scrollYProgress, { stiffness: 90, damping: 24, restDelta: 0.001 });
 
   return (
-    <section className="relative border-t border-border px-5 py-16 sm:px-8 sm:py-32">
+    <section className="relative isolate overflow-hidden border-t border-border px-5 py-12 sm:px-8 sm:py-24">
+      {/* the reels that brought the audience, drifting behind the path */}
+      <ViralWall locale={locale} intensity={0.6} className="-z-20" />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,9,15,0.55)_0%,rgba(8,9,15,0.8)_30%,rgba(8,9,15,0.86)_75%,#08090f_100%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,9,15,0.75),rgba(8,9,15,0.2)_60%,rgba(8,9,15,0.55))]"
+      />
+
       <div className="mx-auto max-w-page">
         <SectionHeading
           eyebrow={dict.home.skillsEyebrow}
@@ -149,7 +162,30 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
           lead={dict.home.skillsLead}
         />
 
-        <div ref={pathRef} className="relative mt-10 sm:mt-20">
+        {/* the audience behind the wall, in real numbers */}
+        <Reveal delay={0.15}>
+          <ul className="mt-5 flex flex-wrap gap-1.5 font-mono text-[0.66rem] sm:mt-6 sm:gap-2 sm:text-xs">
+            <li className="flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-text backdrop-blur-md sm:px-3 sm:py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d6d] shadow-[0_0_10px_#ff4d6d] motion-safe:animate-pulse" />
+              {compactNumber(AUTOMATED_VIEWS.value, locale)} {locale === "es" ? "vistas" : "views"}
+              <span className="hidden text-muted sm:inline">
+                {locale === "es" ? `en ${AUTOMATED_VIEWS.reels} reels` : `over ${AUTOMATED_VIEWS.reels} reels`}
+              </span>
+            </li>
+            {SOCIAL_ACCOUNTS.map((a) => (
+              <li
+                key={a.handle}
+                className="rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-muted backdrop-blur-md sm:px-3 sm:py-1.5"
+              >
+                <span className="text-text">{compactNumber(a.value, locale)}</span>{" "}
+                <span className="hidden sm:inline">{resolveBilingual(a.unit, locale)} · </span>
+                {a.platform}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <div ref={pathRef} className="relative mt-6 sm:mt-14">
           {/* the path: faint rail + golden progress that draws with scroll */}
           <div className="absolute bottom-0 left-[7px] top-0 w-px bg-border sm:left-1/2 sm:-translate-x-1/2">
             {!reduced && (
@@ -166,11 +202,11 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
               return (
                 <li
                   key={m.org}
-                  className="relative py-8 sm:py-20"
+                  className="relative py-3 sm:py-10"
                   style={{ ["--accent" as string]: m.tone }}
                 >
                   {/* floating skills — the knowledge gathered on the way */}
-                  <div aria-hidden className="pointer-events-none absolute inset-0">
+                  <div aria-hidden className="pointer-events-none absolute inset-0 hidden sm:block">
                     {m.skills.map((s, si) => (
                       <motion.span
                         key={s.label + si}
@@ -187,7 +223,7 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
                         }}
                         className={`absolute font-mono ${SIZE_CLASS[s.size]} ${
                           s.accent ? "" : "text-[#8a93b8]/35"
-                        } ${si % 2 === 1 ? "hidden sm:block" : ""} select-none whitespace-nowrap motion-safe:[animation:skill-drift_9s_ease-in-out_infinite]`}
+                        } select-none whitespace-nowrap motion-safe:[animation:skill-drift_9s_ease-in-out_infinite]`}
                       >
                         <span style={{ animationDelay: `${si * -1.7}s` }} className="inline-block">
                           {s.label}
@@ -209,13 +245,21 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
                     <Reveal
                       className={`pl-10 sm:pl-0 ${left ? "sm:pr-16 sm:text-right" : "sm:pl-16"}`}
                     >
-                      <p className="font-mono text-xs tracking-[0.25em] text-accent">{m.year}</p>
-                      <h3 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+                      {m.year !== "—" && (
+                        <p className="font-mono text-xs tracking-[0.25em] text-accent">{m.year}</p>
+                      )}
+                      <h3 className="mt-1 text-xl font-semibold tracking-tight sm:mt-2 sm:text-3xl">
                         {m.org}
                       </h3>
-                      <p className={`mt-2 max-w-sm text-pretty text-muted ${left ? "sm:ml-auto" : ""}`}>
+                      <p className={`mt-1 text-pretty text-[0.95rem] leading-snug text-muted sm:mt-2 sm:max-w-sm sm:text-base ${left ? "sm:ml-auto" : ""}`}>
                         {resolveBilingual(m.note, locale)}
                       </p>
+                      {/* phones: the skills of the stage as one quiet line instead of floating words */}
+                      {m.skills.length > 0 && (
+                        <p className="mt-1 font-mono text-[0.66rem] text-accent opacity-80 sm:hidden">
+                          {[...new Set(m.skills.map((s) => s.label))].join(" · ")}
+                        </p>
+                      )}
                     </Reveal>
                   </div>
                 </li>
