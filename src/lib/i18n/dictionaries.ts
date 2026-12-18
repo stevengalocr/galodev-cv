@@ -62,7 +62,7 @@ export interface Dict {
     error: string;
     or: string;
   };
-  footer: { built: string; rights: string };
+  footer: { rights: string };
 }
 
 const es: Dict = {
@@ -132,7 +132,7 @@ const es: Dict = {
     error: "Algo falló. Escríbeme directo por correo.",
     or: "o escríbeme directo",
   },
-  footer: { built: "Construido con Next.js, sin plantillas.", rights: "Todos los derechos reservados." },
+  footer: { rights: "Todos los derechos reservados." },
 };
 
 const en: Dict = {
@@ -202,7 +202,7 @@ const en: Dict = {
     error: "Something failed. Email me directly.",
     or: "or reach me directly",
   },
-  footer: { built: "Built with Next.js, no templates.", rights: "All rights reserved." },
+  footer: { rights: "All rights reserved." },
 };
 
 const dictionaries: Record<Locale, Dict> = { es, en };
