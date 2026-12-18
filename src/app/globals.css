@@ -209,3 +209,23 @@ body {
 [data-offscreen="true"] * {
   animation-play-state: paused !important;
 }
+
+/* The phrase around the planet: one very slow turn, against the planet's. */
+@keyframes mind-turn {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* The stack as stars: each name twinkles and floats a few pixels. */
+@keyframes star-word {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translate3d(6px, -8px, 0);
+  }
+}

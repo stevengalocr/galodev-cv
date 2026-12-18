@@ -10,31 +10,30 @@ import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Globe } from "@/components/motion/Globe";
+import { PauseOffscreen } from "@/lib/motion/offscreen";
 import { MindRing } from "./HeroMind";
 
 const FIRST = "STEVEN GALO";
 const LAST = "GALODEV";
 
-/** The stack, on a circle around the planet. Phones show the first six. */
-const STACK = [
-  ".NET", "TypeScript", "Next.js", "Go", "Angular", "React",
-  "Supabase", "PostgreSQL", "Azure", "Docker", "Node.js", "C#",
+/**
+ * The stack, scattered through the sky like stars, clear of the planet and the
+ * copy. [name, x%, y%] of the hero; phones and tablets have their own sky.
+ */
+const SKY_WIDE: [string, number, number][] = [
+  ["TypeScript", 7, 17], ["React", 25, 23], ["Supabase", 41, 13], ["Docker", 50, 27],
+  [".NET", 94, 18], ["Angular", 5, 85], ["Go", 21, 91], ["PostgreSQL", 35, 82],
+  ["Node.js", 47, 74], ["Azure", 58, 89], ["C#", 80, 94], ["Next.js", 93, 83],
+];
+const SKY_TALL: [string, number, number][] = [
+  ["TypeScript", 5, 12], [".NET", 85, 13], ["Go", 4, 43], ["React", 84, 44], ["Next.js", 80, 64],
 ];
 
-/** Even positions on a circle of radius `r` (% of the stage), from `from` degrees. */
-function onCircle(i: number, n: number, r: number, from: number) {
-  const a = ((from + (i * 360) / n) * Math.PI) / 180;
-  return {
-    left: `${(50 + r * Math.cos(a)).toFixed(2)}%`,
-    top: `${(50 + r * Math.sin(a)).toFixed(2)}%`,
-  };
-}
-
 /**
- * "Cosmos" hero: the Earth (marker on Costa Rica) inside two concentric
- * circles, the phrase and the stack. Everything stands still except the planet
- * when somebody drags it. It is on screen from the first paint as a still; the
- * live WebGL globe replaces it in place, with the same view.
+ * "Cosmos" hero: the Earth (marker on Costa Rica) and the phrase around it,
+ * with the stack as faint stars in the background. The planet is on screen
+ * from the first paint as a still; the live WebGL globe takes over in place,
+ * from the same view.
  */
 export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
   const reduced = usePrefersReducedMotion();
@@ -42,7 +41,9 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
 
   return (
     <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-5 pb-8 pt-20 sm:px-8 sm:pb-0 sm:pt-16">
-      <div className="mx-auto grid w-full max-w-page items-center gap-7 sm:gap-10 lg:grid-cols-[1fr_1fr] xl:gap-4">
+      <Sky words={SKY_TALL} className="lg:hidden" />
+      <Sky words={SKY_WIDE} className="hidden lg:block" />
+      <div className="relative mx-auto grid w-full max-w-page items-center gap-7 sm:gap-10 lg:grid-cols-[1fr_1fr] xl:gap-4">
         {/* ── copy ─────────────────────────────────────────────── */}
         <div className="relative z-10 order-2 lg:order-1">
           <motion.p
@@ -117,9 +118,9 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
           </motion.div>
         </div>
 
-        {/* ── the Earth, the phrase and the stack ──────────────── */}
-        <div className="order-1 pt-3 lg:order-2 lg:pt-0">
-          <div className="relative mx-auto aspect-square w-[min(60vw,34svh)] sm:w-[min(62vw,440px)] lg:w-[min(38vw,56svh,560px)]">
+        {/* ── the Earth and the phrase ──────────────── */}
+        <div className="order-1 select-none lg:order-2">
+          <div className="relative mx-auto aspect-square w-[min(74vw,40svh)] sm:w-[min(66vw,500px)] lg:w-[min(43vw,70svh,620px)]">
             {/* atmosphere: a wide brand-coloured halo behind the planet */}
             <div
               aria-hidden
@@ -128,12 +129,6 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
                 background:
                   "radial-gradient(circle at 50% 50%, rgba(79,93,255,0.38) 0%, rgba(34,184,207,0.16) 34%, rgba(139,92,246,0.08) 52%, transparent 68%)",
               }}
-            />
-
-            {/* the circle the stack sits on */}
-            <div
-              aria-hidden
-              className="absolute inset-[-14%] rounded-full border border-[#7c8cff]/20 md:inset-[-10%]"
             />
 
             <MindRing locale={locale} />
@@ -161,20 +156,7 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
                 }}
               />
             </div>
-
-            <StackCircle labels={STACK.slice(0, 6)} r={64} from={0} className="md:hidden" />
-            <StackCircle labels={STACK} r={60} from={15} className="hidden md:block" />
           </div>
-
-          {/* where it all ships from, and the one thing to do here */}
-          <p className="relative z-[4] mx-auto mt-12 flex w-fit items-center gap-2 whitespace-nowrap font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted sm:mt-20 sm:text-[0.68rem]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#f0b45a]" />
-            San José, CR
-            <svg aria-hidden viewBox="0 0 28 10" className="ml-2 h-2.5 w-7 text-accent" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 1.5 1.5 5 5 8.5M23 1.5 26.5 5 23 8.5M2 5q12 4 24 0" />
-            </svg>
-            {locale === "es" ? "Gira el mundo" : "Spin the world"}
-          </p>
         </div>
       </div>
 
@@ -200,31 +182,24 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
   );
 }
 
-function StackCircle({
-  labels,
-  r,
-  from,
-  className,
-}: {
-  labels: string[];
-  r: number;
-  from: number;
-  className: string;
-}) {
+function Sky({ words, className }: { words: [string, number, number][]; className: string }) {
   return (
-    <div className={`pointer-events-none absolute inset-0 z-[3] ${className}`}>
-      {labels.map((label, i) => (
+    <PauseOffscreen className={`pointer-events-none absolute inset-0 select-none ${className}`}>
+      {words.map(([name, x, y], i) => (
         <span
-          key={label}
-          style={onCircle(i, labels.length, r, from)}
-          className="absolute inline-flex -translate-x-1/2 -translate-y-1/2 items-center whitespace-nowrap rounded-full border border-white/10 bg-[#0c0e1c] px-2.5 py-1 font-mono text-[0.62rem] text-text/80 sm:px-3 sm:text-xs"
+          key={name}
+          className="absolute flex items-center gap-1.5 whitespace-nowrap font-mono text-[0.62rem] text-text opacity-30 motion-safe:[animation:star-word_9s_ease-in-out_infinite] sm:text-xs"
+          style={{
+            left: `${x}%`,
+            top: `${y}%`,
+            animationDuration: `${8 + (i % 4) * 1.7}s`,
+            animationDelay: `${-((i * 2.3) % 9).toFixed(1)}s`,
+          }}
         >
-          <span
-            className={`mr-1.5 h-1 w-1 rounded-full ${i % 2 ? "bg-[#f0b45a]" : "bg-[#9fe3ee]"}`}
-          />
-          {label}
+          <span className={`h-[3px] w-[3px] rounded-full ${i % 3 ? "bg-[#9fe3ee]" : "bg-[#f0b45a]"}`} />
+          {name}
         </span>
       ))}
-    </div>
+    </PauseOffscreen>
   );
 }

@@ -26,12 +26,13 @@ const THETA_MAX = 0.9;
 /** Globe radius as a fraction of the canvas side (cobe draws it at 0.8 of the half). */
 const RADIUS = 0.4;
 
+/** Calm self-rotation, rad per ms: one turn every ~70 s. */
+const CRUISE = 0.00009;
+
 /**
- * Dotted 3D Earth (cobe v2, ~5 kB WebGL). It stands still: it only turns when
- * somebody drags it, follows the finger 1:1, and glides to a stop on release.
- *
- * Nothing is drawn at rest. A frame is rendered only while the planet is
- * actually turning, so it costs nothing while the page is being read.
+ * Dotted 3D Earth (cobe v2, ~5 kB WebGL). Turns slowly on its own, follows the
+ * finger 1:1 when dragged, and glides back into its own pace on release.
+ * Motion runs on elapsed time, and nothing is drawn while it is off screen.
  */
 export function Globe({
   className,
@@ -62,8 +63,8 @@ export function Globe({
 
       const globe = createGlobe(canvas, {
         // cobe multiplies width/height by this itself: pass CSS pixels below.
-        // Small planets get 3x so they are as crisp as the still.
-        devicePixelRatio: width < 320 ? 3 : 2,
+        // Small planets get up to 3x; 1x monitors get 1.5x so the dots stay clean.
+        devicePixelRatio: Math.min(Math.max(window.devicePixelRatio || 1, 1.5), width < 320 ? 3 : 2),
         width,
         height: width,
         ...view,
@@ -78,7 +79,7 @@ export function Globe({
         markers: [{ location: COSTA_RICA, size: 0.07 }],
         arcs: ARCS.map((a) => ({ from: COSTA_RICA, to: a.to, color: a.color })),
         arcWidth: 0.5,
-        arcHeight: 0.42,
+        arcHeight: 0.2,
       });
 
       // The still stays on until the first turn: the swap happens inside the
@@ -91,6 +92,9 @@ export function Globe({
         onLiveRef.current?.(true);
       };
 
+      const cruise = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : CRUISE;
+      let onScreen = true;
+
       const turn = (dPhi: number, dTheta: number) => {
         view.phi += dPhi;
         view.theta = Math.min(THETA_MAX, Math.max(THETA_MIN, view.theta + dTheta));
@@ -102,13 +106,14 @@ export function Globe({
         last = now;
         if (!drag) {
           turn(vel.phi * dt, vel.theta * dt);
-          const decay = Math.exp(-dt / 320);
-          vel.phi *= decay;
+          // any speed eases into the cruise speed: no jolt at the start nor after a drag
+          const decay = Math.exp(-dt / 420);
+          vel.phi = cruise + (vel.phi - cruise) * decay;
           vel.theta *= decay;
         }
         globe.update(view);
         goLive();
-        if (!drag && Math.hypot(vel.phi, vel.theta) > 0.00002) draw();
+        if (!drag && onScreen && Math.hypot(vel.phi, vel.theta) > 0.00002) draw();
         else last = 0;
       };
       const draw = () => {
@@ -140,8 +145,7 @@ export function Globe({
         if (!drag || e.pointerId !== drag.id) return;
         // held still before letting go, or the browser took over to scroll: no glide
         const still = e.type === "pointercancel" || e.timeStamp - drag.t > 80;
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (still || reduced) vel.phi = vel.theta = 0;
+        if (still || !cruise) vel.phi = vel.theta = 0;
         drag = null;
         canvas.style.cursor = "grab";
         draw();
@@ -153,6 +157,19 @@ export function Globe({
         globe.update({ width, height: width });
       });
       ro.observe(canvas);
+
+      const io = new IntersectionObserver(([e]) => {
+        onScreen = e.isIntersecting;
+        if (onScreen && live) draw();
+      });
+      io.observe(canvas);
+
+      // The map texture decodes asynchronously: give it a moment, then set off.
+      const setOff = window.setTimeout(() => {
+        if (!cruise) return;
+        vel.phi = 0.00003;
+        draw();
+      }, 400);
 
       const onVisible = () => {
         if (live && !document.hidden) draw();
@@ -171,7 +188,9 @@ export function Globe({
       document.addEventListener("visibilitychange", onVisible);
 
       teardown = () => {
+        clearTimeout(setOff);
         cancelAnimationFrame(raf);
+        io.disconnect();
         ro.disconnect();
         canvas.removeEventListener("pointerdown", onDown);
         canvas.removeEventListener("pointermove", onMove);

@@ -6,7 +6,8 @@ const REPEAT = 3;
 const R = 47;
 
 /**
- * "Todo está en la mente" written on a still, perfect circle around the planet.
+ * "Todo está en la mente" written on a perfect circle around the planet,
+ * turning very slowly (one compositor-only transform).
  * Every letter is placed by angle instead of using textPath: Safari ignores
  * textLength there and left the circle open. Equal steps always close it.
  */
@@ -20,7 +21,7 @@ export function MindRing({ locale }: { locale: Locale }) {
     <svg
       aria-hidden
       viewBox="0 0 100 100"
-      className="pointer-events-none absolute inset-0 z-[1] overflow-visible"
+      className="pointer-events-none absolute inset-0 z-[1] overflow-visible will-change-transform motion-safe:[animation:mind-turn_160s_linear_infinite]"
     >
       <defs>
         <linearGradient id="mind-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
