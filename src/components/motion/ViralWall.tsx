@@ -31,6 +31,14 @@ export function ViralWall({
     const root = wallRef.current;
     if (!root || reduced) return;
     const videos = Array.from(root.querySelectorAll("video"));
+    // Clips carry no src/poster in the HTML: nothing downloads until the wall
+    // is about to be seen, and never before the page itself finished loading.
+    const arm = (v: HTMLVideoElement) => {
+      if (v.dataset.armed) return;
+      v.dataset.armed = "1";
+      v.poster = v.dataset.poster ?? "";
+      v.src = v.dataset.src ?? "";
+    };
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -40,18 +48,28 @@ export function ViralWall({
             continue;
           }
           if (e.isIntersecting) {
-            if (v.preload !== "auto") v.preload = "auto";
+            arm(v);
             v.play().catch(() => {});
           } else {
             v.pause();
           }
         }
       },
-      { rootMargin: "120px 0px" },
+      { rootMargin: "200px 0px" },
     );
-    videos.forEach((v) => io.observe(v));
-    io.observe(root);
-    return () => io.disconnect();
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      videos.forEach((v) => io.observe(v));
+      io.observe(root);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      io.disconnect();
+    };
   }, [reduced]);
 
   // five columns, each starting at a different reel so neighbours never match
@@ -111,8 +129,8 @@ function ReelCard({ reel, locale, still }: { reel: ViralReel; locale: Locale; st
       ) : (
         <video
           className="h-full w-full object-cover"
-          src={`/reels/${reel.slug}.mp4`}
-          poster={`/reels/${reel.slug}.jpg`}
+          data-src={`/reels/${reel.slug}.mp4`}
+          data-poster={`/reels/${reel.slug}.jpg`}
           muted
           loop
           playsInline
