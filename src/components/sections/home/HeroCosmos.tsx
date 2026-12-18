@@ -10,6 +10,7 @@ import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Globe } from "@/components/motion/Globe";
+import { MindPhrase, MindRing } from "./HeroMind";
 
 const FIRST = "STEVEN GALO";
 const LAST = "GALODEV";
@@ -86,13 +87,22 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
       return () => window.removeEventListener("resize", onResize);
     }
 
+    let onScreen = true;
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+    });
+    io.observe(stage);
+
     let raf = 0;
     const loop = (t: number) => {
-      if (!document.hidden) place(t);
+      if (!document.hidden && onScreen) place(t);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
   }, [reduced]);
 
   return (
@@ -154,9 +164,7 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
             transition={{ duration: 0.6, ease: EASE.out, delay: 0.55 }}
             className="mt-4 flex max-w-xl flex-col gap-4 sm:mt-7 sm:gap-8"
           >
-            <p className="text-balance text-xl font-medium text-text sm:text-3xl">
-              {dict.home.heroOrigin}
-            </p>
+            <MindPhrase locale={locale} />
             <p className="text-pretty text-base text-muted sm:text-xl">{dict.home.heroLead}</p>
             <div className="flex flex-wrap items-center gap-3">
               <Magnetic>
@@ -217,6 +225,9 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
                 <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ffd9a0] shadow-[0_0_12px_3px_rgba(240,180,90,0.8)]" />
               </div>
             </div>
+
+            {/* "todo está en la mente": one more orbit, written */}
+            <MindRing locale={locale} />
 
             {/* globe (z-2), satellites swap z 1↔3 around it */}
             <div className="absolute inset-[5%] z-[2]">

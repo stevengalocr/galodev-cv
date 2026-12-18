@@ -1,32 +1,10 @@
 "use client";
 
-import {
-  Clapperboard,
-  Gamepad2,
-  MessageCircle,
-  Nfc,
-  PanelsTopLeft,
-  Radar,
-  RadioTower,
-  Rocket,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import { EXTRA_BUILDS, type ExtraBuild, type ExtraIcon } from "@/content/extras";
+import { EXTRA_BUILDS, type ExtraBuild } from "@/content/extras";
+import { ExtraGlyph } from "@/components/ui/ExtraGlyph";
+import { useOffscreenPause } from "@/lib/motion/offscreen";
 import type { Locale } from "@/lib/i18n/config";
 import { resolveBilingual } from "@/lib/i18n/resolve";
-
-const ICONS: Record<ExtraIcon, LucideIcon> = {
-  clapper: Clapperboard,
-  rocket: Rocket,
-  gamepad: Gamepad2,
-  radar: Radar,
-  chat: MessageCircle,
-  team: Users,
-  broadcast: RadioTower,
-  nfc: Nfc,
-  panel: PanelsTopLeft,
-};
 
 /**
  * Bots, agents and in-house apps as one row that glides sideways on its own —
@@ -34,6 +12,7 @@ const ICONS: Record<ExtraIcon, LucideIcon> = {
  * into the page. Under reduced motion it becomes a plain swipeable row.
  */
 export function ExtrasCarousel({ locale }: { locale: Locale }) {
+  const trackRef = useOffscreenPause<HTMLDivElement>();
   return (
     <div className="mt-8 sm:mt-12">
       <p className="mono-label flex items-center gap-2">
@@ -43,7 +22,7 @@ export function ExtrasCarousel({ locale }: { locale: Locale }) {
           : `Plus: ${EXTRA_BUILDS.length} bots and apps`}
       </p>
 
-      <div className="group relative -mx-5 mt-4 overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:-mx-8 motion-reduce:overflow-x-auto">
+      <div ref={trackRef} className="group relative -mx-5 mt-4 overflow-hidden py-2 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] sm:-mx-8 motion-reduce:overflow-x-auto">
         <ul className="flex w-max motion-safe:[animation:extras-marquee_55s_linear_infinite] group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused]">
           {[...EXTRA_BUILDS, ...EXTRA_BUILDS].map((b, i) => (
             <ExtraCard key={b.name + i} build={b} locale={locale} ghost={i >= EXTRA_BUILDS.length} />
@@ -55,7 +34,6 @@ export function ExtrasCarousel({ locale }: { locale: Locale }) {
 }
 
 function ExtraCard({ build: b, locale, ghost }: { build: ExtraBuild; locale: Locale; ghost: boolean }) {
-  const Icon = ICONS[b.icon];
   return (
     <li aria-hidden={ghost || undefined} className="w-[15.5rem] shrink-0 pl-4 sm:w-[17.5rem] sm:pl-5">
       <article
@@ -68,13 +46,8 @@ function ExtraCard({ build: b, locale, ghost }: { build: ExtraBuild; locale: Loc
           className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-25 blur-2xl"
           style={{ background: "var(--tone)" }}
         />
-        <div className="relative flex items-center gap-3">
-          <span
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl"
-            style={{ background: "color-mix(in srgb, var(--tone) 16%, transparent)", color: "var(--tone)" }}
-          >
-            <Icon className="h-4 w-4" strokeWidth={1.75} />
-          </span>
+        <div className="relative flex items-center gap-3" style={{ color: "var(--tone)" }}>
+          <ExtraGlyph icon={b.icon} className="h-10 w-10 shrink-0" />
           <div className="min-w-0">
             <h3 className="truncate text-sm font-semibold text-text">{b.name}</h3>
             <p className="font-mono text-[0.6rem] uppercase tracking-wide" style={{ color: "var(--tone)" }}>

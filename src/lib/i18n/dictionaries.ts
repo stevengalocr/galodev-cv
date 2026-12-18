@@ -81,7 +81,7 @@ const es: Dict = {
   },
   home: {
     role: "Ingeniero full-stack",
-    heroOrigin: "Ideas que llegan a producción.",
+    heroOrigin: "Si puedes pensarlo, podemos crearlo.",
     heroLead:
       "Diseño y construyo productos SaaS de extremo a extremo: arquitectura, frontend, backend, base de datos y seguridad.",
     stackEyebrow: "Herramientas del día a día",
@@ -151,7 +151,7 @@ const en: Dict = {
   },
   home: {
     role: "Full-stack engineer",
-    heroOrigin: "Ideas that make it to production.",
+    heroOrigin: "If you can think it, we can build it.",
     heroLead:
       "I design and build SaaS products end to end: architecture, frontend, backend, database and security.",
     stackEyebrow: "Daily tools",

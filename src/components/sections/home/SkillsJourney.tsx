@@ -165,7 +165,7 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
         {/* the audience behind the wall, in real numbers */}
         <Reveal delay={0.15}>
           <ul className="mt-5 flex flex-wrap gap-1.5 font-mono text-[0.66rem] sm:mt-6 sm:gap-2 sm:text-xs">
-            <li className="flex items-center gap-2 rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-text backdrop-blur-md sm:px-3 sm:py-1.5">
+            <li className="flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0c14]/85 px-2.5 py-1 text-text sm:px-3 sm:py-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d6d] shadow-[0_0_10px_#ff4d6d] motion-safe:animate-pulse" />
               {compactNumber(AUTOMATED_VIEWS.value, locale)} {locale === "es" ? "vistas" : "views"}
               <span className="hidden text-muted sm:inline">
@@ -175,7 +175,7 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
             {SOCIAL_ACCOUNTS.map((a) => (
               <li
                 key={a.handle}
-                className="rounded-full border border-white/10 bg-black/40 px-2.5 py-1 text-muted backdrop-blur-md sm:px-3 sm:py-1.5"
+                className="rounded-full border border-white/10 bg-[#0b0c14]/85 px-2.5 py-1 text-muted sm:px-3 sm:py-1.5"
               >
                 <span className="text-text">{compactNumber(a.value, locale)}</span>{" "}
                 <span className="hidden sm:inline">{resolveBilingual(a.unit, locale)} · </span>

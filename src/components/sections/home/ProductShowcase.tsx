@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS, getIcon, getShot } from "@/content/work";
 import type { Project } from "@/content/work/types";
 import { resolveBilingual } from "@/lib/i18n/resolve";
@@ -186,10 +186,10 @@ function ProductCard({
 
             {/* detail that needs room: tablet and up */}
             <ul className="mt-6 hidden space-y-2.5 sm:block">
-              {p.highlights.map((h) => (
-                <li key={h.es} className="flex items-start gap-3 text-sm text-text/90">
-                  <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[color-mix(in_srgb,var(--accent)_18%,transparent)]">
-                    <Check className="h-2.5 w-2.5 text-accent" strokeWidth={3} />
+              {p.highlights.map((h, hi) => (
+                <li key={h.es} className="flex items-baseline gap-3 text-sm text-text/90">
+                  <span className="w-5 shrink-0 font-mono text-[0.68rem] text-accent">
+                    {String(hi + 1).padStart(2, "0")}
                   </span>
                   {resolveBilingual(h, locale)}
                 </li>

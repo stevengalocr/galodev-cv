@@ -1,5 +1,6 @@
 import { PROJECTS } from "@/content/work";
 import { EXTRA_BUILDS } from "@/content/extras";
+import { PauseOffscreen } from "@/lib/motion/offscreen";
 
 /**
  * Everything I have shipped, as a backdrop: real captures of the products
@@ -35,7 +36,7 @@ export function ProjectsBackdrop() {
   );
 
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
+    <PauseOffscreen className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
       <div className="absolute -inset-x-[15%] -inset-y-[6%] flex -rotate-6 flex-col justify-evenly gap-4 opacity-[0.24] sm:gap-6">
         <Row items={rowA} seconds={70} />
         <p
@@ -50,6 +51,6 @@ export function ProjectsBackdrop() {
           <Row items={[...rowA].reverse()} seconds={76} />
         </div>
       </div>
-    </div>
+    </PauseOffscreen>
   );
 }

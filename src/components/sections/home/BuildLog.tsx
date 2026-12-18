@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Lock } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import {
   BUILD_KIND_LABEL,
   BUILD_KIND_TONE,
@@ -64,16 +64,8 @@ export function BuildLog({ locale, dict }: { locale: Locale; dict: Dict }) {
           </dl>
         </div>
 
-        {/* the years GitHub cannot show */}
-        <div className="mt-8 flex items-start gap-4 rounded-2xl border border-[#f0b45a]/25 bg-[#f0b45a]/[0.05] p-4 sm:mt-12 sm:items-center sm:p-6">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f0b45a]/15 text-[#f0b45a]">
-            <Lock className="h-4 w-4" />
-          </span>
-          <div>
-            <p className="font-medium text-text">{dict.home.logPrivateTitle}</p>
-            <p className="mt-1 text-pretty text-sm text-muted">{dict.home.logPrivateBody}</p>
-          </div>
-        </div>
+        {/* the years GitHub cannot show: real code, redacted */}
+        <PrivateRepos title={dict.home.logPrivateTitle} body={dict.home.logPrivateBody} now={locale === "es" ? "hoy" : "today"} />
 
         <ExtrasCarousel locale={locale} />
 
@@ -187,5 +179,53 @@ function LogRow({
         <div className={cls}>{body}</div>
       )}
     </li>
+  );
+}
+
+/** One line of the redacted snippet: the visible keyword, then bars of hidden code. */
+const REDACTED: { lang: string; code: string; bars: number[] }[] = [
+  { lang: "go", code: "func", bars: [5.5, 3] },
+  { lang: "cs", code: "public async Task<", bars: [4, 6.5] },
+  { lang: "ts", code: "@Component({", bars: [7] },
+  { lang: "sql", code: "SELECT", bars: [3, 2.5, 5] },
+];
+
+/**
+ * The enterprise years as what they are: code I write every day that cannot
+ * be shown. A small editor pane with the keywords visible and the rest blacked
+ * out, a light sweeping across the redaction bars.
+ */
+function PrivateRepos({ title, body, now }: { title: string; body: string; now: string }) {
+  return (
+    <div className="mt-8 grid overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c14] sm:mt-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div aria-hidden className="relative border-b border-white/[0.06] p-4 font-mono text-[0.68rem] leading-6 md:border-b-0 md:border-r sm:p-5 sm:text-xs sm:leading-7">
+        <p className="mb-2 flex items-center gap-2 text-[0.62rem] uppercase tracking-[0.18em] text-faint">
+          <span className="flex gap-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-white/15" />
+            <span className="h-1.5 w-1.5 rounded-full bg-white/15" />
+            <span className="h-1.5 w-1.5 rounded-full bg-white/15" />
+          </span>
+          ~/empresa · private
+        </p>
+        {REDACTED.map((l, i) => (
+          <p key={l.lang} className={`flex items-center gap-2 whitespace-nowrap ${i === 3 ? "max-sm:hidden" : ""}`}>
+            <span className="w-4 text-right text-faint/70">{i + 1}</span>
+            <span className="text-[#9fb0ff]">{l.code}</span>
+            {l.bars.map((w, j) => (
+              <span
+                key={j}
+                className="redact inline-block h-[0.8em] rounded-[2px]"
+                style={{ width: `${w}em`, animationDelay: `${i * 0.35 + j * 0.15}s` }}
+              />
+            ))}
+          </p>
+        ))}
+      </div>
+      <div className="flex flex-col justify-center p-4 sm:p-6">
+        <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-faint">2023 — {now} · Angular · Go · C# · .NET</p>
+        <p className="mt-2 text-pretty font-medium text-text">{title}</p>
+        <p className="mt-1 text-pretty text-sm text-muted">{body}</p>
+      </div>
+    </div>
   );
 }

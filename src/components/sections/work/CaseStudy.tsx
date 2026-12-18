@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
 import type { Project } from "@/content/work/types";
 import { getNextProject, getShot } from "@/content/work";
 import { resolveBilingual } from "@/lib/i18n/resolve";
@@ -220,7 +220,9 @@ export function CaseStudy({
               {project.security.map((s, i) => (
                 <Reveal key={i} delay={i * 0.05}>
                   <div className="flex gap-4 rounded-xl border border-border bg-surface/60 p-5">
-                    <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                    <span className="mt-0.5 shrink-0 rounded-md border border-white/15 px-1.5 py-0.5 font-mono text-[0.62rem] text-accent">
+                      S-{String(i + 1).padStart(2, "0")}
+                    </span>
                     <p className="text-pretty text-muted">{resolveBilingual(s, locale)}</p>
                   </div>
                 </Reveal>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Play } from "lucide-react";
 import { VIRAL_REELS, compactNumber, type ViralReel } from "@/content/social";
 import type { Locale } from "@/lib/i18n/config";
 import { usePrefersReducedMotion } from "@/lib/motion/reduced";
@@ -36,6 +35,10 @@ export function ViralWall({
       (entries) => {
         for (const e of entries) {
           const v = e.target as HTMLVideoElement;
+          if (e.target === root) {
+            root.setAttribute("data-offscreen", e.isIntersecting ? "false" : "true");
+            continue;
+          }
           if (e.isIntersecting) {
             if (v.preload !== "auto") v.preload = "auto";
             v.play().catch(() => {});
@@ -47,6 +50,7 @@ export function ViralWall({
       { rootMargin: "120px 0px" },
     );
     videos.forEach((v) => io.observe(v));
+    io.observe(root);
     return () => io.disconnect();
   }, [reduced]);
 
@@ -74,7 +78,7 @@ export function ViralWall({
             style={{ marginTop: `${(ci % 2) * -6}rem` }}
           >
             <div
-              className="flex flex-col"
+              className="flex flex-col will-change-transform"
               style={
                 reduced
                   ? undefined
@@ -117,8 +121,8 @@ function ReelCard({ reel, locale, still }: { reel: ViralReel; locale: Locale; st
       )}
       <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 to-transparent" />
       <figcaption className="absolute inset-x-2 bottom-2">
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 font-mono text-[0.62rem] font-semibold text-white backdrop-blur-sm sm:text-[0.7rem]">
-          <Play className="h-2.5 w-2.5 fill-current" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 font-mono text-[0.62rem] font-semibold text-white ring-1 ring-white/15 sm:text-[0.7rem]">
+          <svg viewBox="0 0 8 10" className="h-2 w-2" aria-hidden><path d="M1 1l6 4-6 4z" fill="currentColor" /></svg>
           {compactNumber(reel.views, locale)}
         </span>
         <span className="mt-1 block truncate font-mono text-[0.55rem] text-white/60 sm:text-[0.62rem]">

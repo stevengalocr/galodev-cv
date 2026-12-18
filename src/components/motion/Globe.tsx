@@ -69,8 +69,15 @@ export function Globe({ className }: { className?: string }) {
     };
     window.addEventListener("resize", onResize);
 
+    // draw only while the planet is on screen: WebGL off-screen is wasted scroll budget
+    let onScreen = true;
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+    });
+    io.observe(canvas);
+
     const loop = () => {
-      if (!document.hidden) {
+      if (!document.hidden && onScreen) {
         if (pointerStart.current === null && Math.abs(dragVelocity.current) > 0.0001) {
           dragOffset.current += dragVelocity.current;
           dragVelocity.current *= 0.94; // inertia decay
@@ -90,6 +97,7 @@ export function Globe({ className }: { className?: string }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       clearTimeout(fade);
       globe.destroy();
       window.removeEventListener("resize", onResize);

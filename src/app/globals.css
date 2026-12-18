@@ -209,3 +209,24 @@ body {
     transform: translate3d(-50%, 0, 0);
   }
 }
+
+/* Redaction bars of the private-repos pane: dark, with a light passing over. */
+.redact {
+  background: linear-gradient(100deg, #1b1d2b 30%, #2c3150 50%, #1b1d2b 70%);
+  background-size: 300% 100%;
+  animation: redact-sweep 3.6s ease-in-out infinite;
+}
+@keyframes redact-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Anything marked data-offscreen stops its CSS loops until it scrolls back in. */
+[data-offscreen="true"],
+[data-offscreen="true"] * {
+  animation-play-state: paused !important;
+}
