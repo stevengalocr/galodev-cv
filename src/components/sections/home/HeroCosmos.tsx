@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
@@ -10,7 +10,11 @@ import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Globe } from "@/components/motion/Globe";
-import { MindPhrase, MindRing } from "./HeroMind";
+import { MindRing } from "./HeroMind";
+import { ARRIVAL_MS, ShipArrival } from "@/components/motion/ShipArrival";
+
+/** Whether this page load is the first of the session; decided once per load. */
+let firstVisit: boolean | null = null;
 
 const FIRST = "STEVEN GALO";
 const LAST = "GALODEV";
@@ -47,6 +51,39 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
   const reduced = usePrefersReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
   const chipRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  // Intro: on the first visit of a session a ship flies in while the globe
+  // warms up out of sight; the planet shows when both the flight is over and
+  // the globe has real frames on screen (capped, so nobody waits on a slow GPU).
+  const [intro, setIntro] = useState(false);
+  const [flown, setFlown] = useState(false);
+  const [globeReady, setGlobeReady] = useState(false);
+  const landed = flown && globeReady;
+
+  useEffect(() => {
+    // decided once per mount (effects may run twice in development)
+    if (firstVisit === null) {
+      try {
+        firstVisit = !sessionStorage.getItem("gd-landed");
+        sessionStorage.setItem("gd-landed", "1");
+      } catch {
+        firstVisit = false;
+      }
+    }
+    const first = firstVisit && !reduced;
+    if (!first) {
+      setFlown(true);
+      const cap = setTimeout(() => setGlobeReady(true), 1500);
+      return () => clearTimeout(cap);
+    }
+    setIntro(true);
+    const a = setTimeout(() => setFlown(true), ARRIVAL_MS);
+    const cap = setTimeout(() => setGlobeReady(true), ARRIVAL_MS + 1600);
+    return () => {
+      clearTimeout(a);
+      clearTimeout(cap);
+    };
+  }, [reduced]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -164,7 +201,6 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
             transition={{ duration: 0.6, ease: EASE.out, delay: 0.55 }}
             className="mt-4 flex max-w-xl flex-col gap-4 sm:mt-7 sm:gap-8"
           >
-            <MindPhrase locale={locale} />
             <p className="text-pretty text-base text-muted sm:text-xl">{dict.home.heroLead}</p>
             <div className="flex flex-wrap items-center gap-3">
               <Magnetic>
@@ -194,10 +230,16 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
             ref={stageRef}
             className="relative mx-auto aspect-square w-[min(76vw,36svh)] sm:w-full sm:max-w-[460px] lg:max-w-[600px] xl:max-w-[660px]"
           >
+            {intro && !landed && <ShipArrival locale={locale} />}
+            <div
+              className={`absolute inset-0 transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                landed ? "scale-100 opacity-100" : "scale-[0.9] opacity-0"
+              }`}
+            >
             {/* atmosphere: a wide brand-coloured halo behind the planet */}
             <div
               aria-hidden
-              className="absolute inset-[-18%] rounded-full motion-safe:[animation:halo-breathe_9s_ease-in-out_infinite]"
+              className="absolute inset-[-18%] rounded-full will-change-transform motion-safe:[animation:halo-breathe_9s_ease-in-out_infinite]"
               style={{
                 background:
                   "radial-gradient(circle at 50% 50%, rgba(79,93,255,0.38) 0%, rgba(34,184,207,0.16) 34%, rgba(139,92,246,0.08) 52%, transparent 68%)",
@@ -211,7 +253,7 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
               style={{ transform: "translate(-50%,-50%) rotate(-9deg)" }}
             >
               <div className="absolute inset-0 rounded-[50%] border border-[#7c8cff]/30" />
-              <div className="absolute inset-0 motion-safe:[animation:orbit-spin_26s_linear_infinite]">
+              <div className="absolute inset-0 will-change-transform motion-safe:[animation:orbit-spin_26s_linear_infinite]">
                 <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9fe3ee] shadow-[0_0_12px_3px_rgba(69,196,214,0.8)]" />
               </div>
             </div>
@@ -221,7 +263,7 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
               style={{ transform: "translate(-50%,-50%) rotate(20deg)" }}
             >
               <div className="absolute inset-0 rounded-[50%] border border-[#45c4d6]/20" />
-              <div className="absolute inset-0 motion-safe:[animation:orbit-spin_38s_linear_infinite_reverse]">
+              <div className="absolute inset-0 will-change-transform motion-safe:[animation:orbit-spin_38s_linear_infinite_reverse]">
                 <span className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ffd9a0] shadow-[0_0_12px_3px_rgba(240,180,90,0.8)]" />
               </div>
             </div>
@@ -231,7 +273,7 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
 
             {/* globe (z-2), satellites swap z 1↔3 around it */}
             <div className="absolute inset-[5%] z-[2]">
-              <Globe />
+              <Globe onReady={() => setGlobeReady(true)} />
               {/* rim light on the lit side + soft shade on the far side: gives the sphere volume */}
               <div
                 aria-hidden
@@ -251,7 +293,7 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
                 ref={(el) => {
                   chipRefs.current[i] = el;
                 }}
-                className={`absolute left-0 top-0 whitespace-nowrap rounded-full border border-white/10 bg-[#0c0e1c]/85 px-3 py-1 font-mono text-[0.65rem] text-text/80 backdrop-blur-sm will-change-transform sm:text-xs ${i >= 6 ? "hidden md:inline-flex" : "inline-flex"}`}
+                className={`absolute left-0 top-0 whitespace-nowrap rounded-full border border-white/10 bg-[#0c0e1c]/95 px-3 py-1 font-mono text-[0.65rem] text-text/80 will-change-transform sm:text-xs ${i >= 6 ? "hidden md:inline-flex" : "inline-flex"}`}
               >
                 <span
                   className={`mr-1.5 inline-block h-1 w-1 self-center rounded-full ${sat.belt === 0 ? "bg-[#9fe3ee]" : "bg-[#f0b45a]"}`}
@@ -261,10 +303,11 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
             ))}
 
             {/* where it all ships from */}
-            <p className="absolute -bottom-2 left-1/2 z-[4] flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-[#0c0e1c]/80 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted backdrop-blur-sm sm:bottom-2 sm:text-[0.68rem]">
+            <p className="absolute -bottom-2 left-1/2 z-[4] flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-[#0c0e1c]/90 px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted sm:bottom-2 sm:text-[0.68rem]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f0b45a] shadow-[0_0_10px_2px_rgba(240,180,90,0.8)]" />
               San José, CR · 9.93°N 84.08°W
             </p>
+            </div>
           </div>
         </motion.div>
       </div>

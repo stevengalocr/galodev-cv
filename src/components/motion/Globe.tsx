@@ -27,10 +27,12 @@ const ARCS: { to: [number, number]; color: [number, number, number] }[] = [
  * ships golden arcs from it to the world. Under reduced-motion it doesn't
  * spin on its own but stays draggable.
  */
-export function Globe({ className }: { className?: string }) {
+export function Globe({ className, onReady }: { className?: string; onReady?: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduced = usePrefersReducedMotion();
 
+  const onReadyRef = useRef(onReady);
+  onReadyRef.current = onReady;
   const pointerStart = useRef<number | null>(null);
   const dragOffset = useRef(0);
   const dragVelocity = useRef(0);
@@ -42,16 +44,19 @@ export function Globe({ className }: { className?: string }) {
     let phi = 0.9; // Americas facing front
     let width = canvas.offsetWidth;
     let raf = 0;
+    const isMobile = window.innerWidth < 768;
+    // never render more pixels than the screen shows (and never above 2x)
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const globe = createGlobe(canvas, {
-      devicePixelRatio: 2,
-      width: width * 2,
-      height: width * 2,
+      devicePixelRatio: dpr,
+      width: width * dpr,
+      height: width * dpr,
       phi,
       theta: 0.22,
       dark: 1,
       diffuse: 1.5,
-      mapSamples: 18000,
+      mapSamples: isMobile ? 12000 : 16000,
       mapBrightness: 7,
       // brand sky: indigo oceans, lit continents, a blue atmosphere
       baseColor: [0.36, 0.5, 1],
@@ -65,7 +70,7 @@ export function Globe({ className }: { className?: string }) {
 
     const onResize = () => {
       width = canvas.offsetWidth;
-      globe.update({ width: width * 2, height: width * 2 });
+      globe.update({ width: width * dpr, height: width * dpr });
     };
     window.addEventListener("resize", onResize);
 
@@ -76,29 +81,37 @@ export function Globe({ className }: { className?: string }) {
     });
     io.observe(canvas);
 
-    const loop = () => {
+    // Motion is driven by elapsed time, not by frame count: a slow or skipped
+    // frame never makes the planet jump or crawl, it just lands where it should.
+    let last = 0;
+    let frames = 0;
+    const loop = (now: number) => {
+      const dt = last ? Math.min(now - last, 64) / 16.667 : 1;
+      last = now;
       if (!document.hidden && onScreen) {
         if (pointerStart.current === null && Math.abs(dragVelocity.current) > 0.0001) {
-          dragOffset.current += dragVelocity.current;
-          dragVelocity.current *= 0.94; // inertia decay
+          dragOffset.current += dragVelocity.current * dt;
+          dragVelocity.current *= Math.pow(0.94, dt); // inertia decay
         }
         if (!reduced && pointerStart.current === null) {
-          phi += 0.0032; // calm self-rotation
+          phi += 0.0032 * dt; // calm self-rotation
         }
         globe.update({ phi: phi + dragOffset.current });
+        // a few real frames on screen = shaders compiled, safe to show
+        if (++frames === 4) {
+          canvas.style.opacity = "1";
+          onReadyRef.current?.();
+        }
+      } else {
+        last = 0;
       }
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
 
-    const fade = setTimeout(() => {
-      canvas.style.opacity = "1";
-    }, 60);
-
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      clearTimeout(fade);
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };
@@ -138,7 +151,7 @@ export function Globe({ className }: { className?: string }) {
         cursor: "grab",
         contain: "layout paint size",
         opacity: 0,
-        transition: "opacity 1s ease",
+        transition: "opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1)",
         touchAction: "pan-y",
       }}
     />
