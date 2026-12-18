@@ -36,7 +36,7 @@ export function ProjectsBackdrop() {
   );
 
   return (
-    <PauseOffscreen className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
+    <PauseOffscreen className="pointer-events-none absolute inset-0 -z-20 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_78%,transparent)]">
       <div className="absolute -inset-x-[15%] -inset-y-[6%] flex -rotate-6 flex-col justify-evenly gap-4 opacity-[0.24] sm:gap-6">
         <Row items={rowA} seconds={70} />
         <p

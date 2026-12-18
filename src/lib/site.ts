@@ -13,6 +13,9 @@ export const CONTACT = {
   tiktokHandle: "@galodev",
   tiktokFollowers: "+36k",
   cv: "/cv.pdf", // ASSET: add public/cv.pdf
+  /** GaloDev's WhatsApp Business (the same line every project uses). */
+  whatsapp: "50672874779",
+  whatsappDisplay: "+506 7287 4779",
 };
 
 export const PERSON = {
@@ -22,3 +25,12 @@ export const PERSON = {
   portrait: "/steven.jpg",
   hasPortrait: true,
 };
+
+/** wa.me link with a friendly first message already written. */
+export function whatsappLink(locale: "es" | "en"): string {
+  const text =
+    locale === "es"
+      ? "Hola Steven, vi tu portafolio y me gustaría hablar de un proyecto."
+      : "Hi Steven, I saw your portfolio and would like to talk about a project.";
+  return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+}

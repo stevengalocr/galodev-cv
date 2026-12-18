@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { Instagram, Linkedin, Mail } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dict } from "@/lib/i18n/dictionaries";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, whatsappLink } from "@/lib/site";
 
 export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
   return (
-    <footer className="relative border-t border-border">
+    <footer className="relative">
+      <div aria-hidden className="mx-auto h-px max-w-page bg-gradient-to-r from-transparent via-white/15 to-transparent" />
       <div className="mx-auto flex max-w-page flex-col gap-8 px-5 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div>
           <p className="flex flex-col leading-none">
@@ -19,33 +19,23 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
         </div>
 
         <div className="flex flex-col gap-4 sm:items-end">
-          <div className="flex items-center gap-3">
-            <a
-              href={`mailto:${CONTACT.email}`}
-              aria-label="Email"
-              className="rounded-full border border-border p-2.5 text-muted transition-colors hover:border-accent/50 hover:text-text"
-            >
-              <Mail className="h-4 w-4" />
+          <nav aria-label="Redes" className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-muted">
+            <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-text">
+              WhatsApp
             </a>
-            <a
-              href={CONTACT.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="rounded-full border border-border p-2.5 text-muted transition-colors hover:border-accent/50 hover:text-text"
-            >
-              <Linkedin className="h-4 w-4" />
+            <a href={`mailto:${CONTACT.email}`} className="transition-colors hover:text-text">
+              {locale === "es" ? "Correo" : "Email"}
             </a>
-            <a
-              href={CONTACT.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="rounded-full border border-border p-2.5 text-muted transition-colors hover:border-accent/50 hover:text-text active:scale-95"
-            >
-              <Instagram className="h-4 w-4" />
+            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-text">
+              LinkedIn
             </a>
-          </div>
+            <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-text">
+              Instagram
+            </a>
+            <a href={CONTACT.tiktok} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-text">
+              TikTok
+            </a>
+          </nav>
           <p className="font-mono text-xs text-faint">
             © {new Date().getFullYear()} Steven · GaloDev.{" "}
             <Link href={`/${locale}/contact`} className="hover:text-muted">

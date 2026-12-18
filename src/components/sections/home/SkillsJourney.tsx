@@ -143,17 +143,20 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
   const lineScale = useSpring(scrollYProgress, { stiffness: 90, damping: 24, restDelta: 0.001 });
 
   return (
-    <section className="relative isolate overflow-hidden border-t border-border px-5 py-12 sm:px-8 sm:py-24">
+    <section className="relative isolate overflow-hidden px-5 py-12 sm:px-8 sm:py-24">
       {/* the reels that brought the audience, drifting behind the path */}
-      <ViralWall locale={locale} intensity={0.6} className="-z-20" />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,9,15,0.55)_0%,rgba(8,9,15,0.8)_30%,rgba(8,9,15,0.86)_75%,#08090f_100%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,9,15,0.75),rgba(8,9,15,0.2)_60%,rgba(8,9,15,0.55))]"
-      />
+      {/* wall + veils dissolve into the stars at both ends: no hard edge */}
+      <div className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_80%,transparent)]">
+        <ViralWall locale={locale} intensity={0.6} />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,9,15,0.5)_0%,rgba(8,9,15,0.8)_30%,rgba(8,9,15,0.86)_100%)]"
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,15,0.75),rgba(8,9,15,0.2)_60%,rgba(8,9,15,0.55))]"
+        />
+      </div>
 
       <div className="mx-auto max-w-page">
         <SectionHeading

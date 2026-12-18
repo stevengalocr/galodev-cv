@@ -21,8 +21,6 @@ export function AboutTeaser({ locale, dict }: { locale: Locale; dict: Dict }) {
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(80%_70%_at_30%_50%,rgba(8,9,15,0.82),rgba(8,9,15,0.45)_70%,rgba(8,9,15,0.2))]"
       />
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-[#08090f] to-transparent" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-[#08090f] to-transparent" />
 
       <div className="mx-auto grid max-w-page items-center gap-7 sm:grid-cols-[auto_1fr] sm:gap-14">
         <Reveal>
