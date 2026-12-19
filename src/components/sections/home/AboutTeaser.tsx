@@ -9,8 +9,8 @@ import { ProjectsBackdrop } from "@/components/motion/ProjectsBackdrop";
 import { SocialStats } from "./SocialStats";
 
 const BIO = {
-  es: "Soy Steven, ingeniero en sistemas con ~6 años construyendo software: freelance, enterprise (.NET, Go, Angular) y producto propio (Next.js, Supabase). GaloDev es la marca bajo la que diseño y envío.",
-  en: "I'm Steven, a systems engineer with ~6 years building software: freelance, enterprise (.NET, Go, Angular) and my own products (Next.js, Supabase). GaloDev is the brand I design and ship under.",
+  es: "Soy Steven, ingeniero en sistemas con ~4 años construyendo software: freelance, enterprise (.NET, Go, Angular) y producto propio (Next.js, Supabase). GaloDev es la marca bajo la que diseño y envío.",
+  en: "I'm Steven, a systems engineer with ~4 years building software: freelance, enterprise (.NET, Go, Angular) and my own products (Next.js, Supabase). GaloDev is the brand I design and ship under.",
 };
 
 export function AboutTeaser({ locale, dict }: { locale: Locale; dict: Dict }) {
