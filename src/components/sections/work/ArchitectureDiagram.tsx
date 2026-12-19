@@ -33,8 +33,8 @@ export function ArchitectureDiagram({
           return (
             <li key={n.id} className="relative">
               <motion.div
-                initial={reduced ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={reduced ? false : { y: 16 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true, margin: "-10% 0px" }}
                 transition={{ duration: 0.5, ease: EASE.out, delay: i * 0.08 }}
                 className="flex items-center gap-4 rounded-xl border border-border bg-surface/70 p-4 backdrop-blur-sm"

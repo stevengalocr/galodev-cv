@@ -12,7 +12,7 @@ interface RevealProps {
   once?: boolean;
 }
 
-/** Fade + translate into view. No transform under reduced-motion. */
+/** Slides into place as it scrolls in. Never through opacity: if the phone stalls, the text is still there. */
 export function Reveal({
   children,
   className,
@@ -29,9 +29,9 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, margin: "-12% 0px -12% 0px" }}
+      initial={{ y }}
+      whileInView={{ y: 0 }}
+      viewport={{ once, margin: "0px 0px -4% 0px" }}
       transition={{ duration: DURATION.base, ease: EASE.out, delay }}
     >
       {children}

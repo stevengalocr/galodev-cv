@@ -14,7 +14,7 @@ export function useOffscreenPause<T extends HTMLElement>() {
     if (!el) return;
     const io = new IntersectionObserver(
       ([e]) => el.setAttribute("data-offscreen", e.isIntersecting ? "false" : "true"),
-      { rootMargin: "80px 0px" },
+      { rootMargin: el.hasAttribute("data-wall") ? "400px 0px" : "80px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -22,11 +22,11 @@ export function useOffscreenPause<T extends HTMLElement>() {
   return ref;
 }
 
-/** Wrapper form, for server components that host CSS-only animation. */
-export function PauseOffscreen({ className, children }: { className?: string; children: React.ReactNode }) {
+/** Wrapper form, for server components that host CSS-only animation. `wall`: heavy, so let go of it off screen. */
+export function PauseOffscreen({ className, wall, children }: { className?: string; wall?: boolean; children: React.ReactNode }) {
   const ref = useOffscreenPause<HTMLDivElement>();
   return (
-    <div ref={ref} aria-hidden className={className}>
+    <div ref={ref} aria-hidden data-wall={wall || undefined} className={className}>
       {children}
     </div>
   );

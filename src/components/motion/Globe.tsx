@@ -17,6 +17,21 @@ const RADIUS = 0.4;
 /** Calm self-rotation, rad per ms: one turn every ~70 s. */
 const CRUISE = 0.00009;
 
+/** Without a graphics card the live globe would only stutter: the still is better. */
+function hasRealGpu() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl", { failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
+    // some browsers emulate the card in software and still say yes: ask its name
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|basic render|software/i.test(name);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Dotted 3D Earth (cobe v2, ~5 kB WebGL). Turns slowly on its own, follows the
  * finger 1:1 when dragged, and glides back into its own pace on release.
@@ -43,7 +58,7 @@ export function Globe({
     let teardown: (() => void) | undefined;
 
     const start = () => {
-      if (cancelled) return;
+      if (cancelled || !hasRealGpu()) return; // the still stays
       const view = { ...REST };
       const vel = { phi: 0, theta: 0 }; // rad per ms
       let width = canvas.offsetWidth;

@@ -4,17 +4,20 @@ import { useEffect, useRef } from "react";
 import { VIRAL_REELS, compactNumber, type ViralReel } from "@/content/social";
 import type { Locale } from "@/lib/i18n/config";
 import { usePrefersReducedMotion } from "@/lib/motion/reduced";
+import { liveClips } from "./live-clips";
 import { cn } from "@/lib/utils/cn";
 
 const COLUMNS = 7;
+/** Videos decoding at the same time. Phones drop the whole tab well before 15. */
+const MAX_CLIPS = { touch: 3, desktop: 12 };
 
 /**
  * A living wall of my real reels: tilted columns of looping clips drifting up
  * and down, each with its real view count. Pure background — decorative, so it
  * is hidden from assistive tech and never takes a tap.
  *
- * Only the clips on screen decode: each video plays while it intersects the
- * viewport and pauses (keeping its poster) when it leaves.
+ * The wall is made of posters; a few of them come alive as video (see
+ * live-clips.ts), and the whole thing is let go once it is off screen.
  */
 export function ViralWall({
   locale,
@@ -32,45 +35,24 @@ export function ViralWall({
   useEffect(() => {
     const root = wallRef.current;
     if (!root || reduced) return;
-    const videos = Array.from(root.querySelectorAll("video"));
-    // Clips carry no src/poster in the HTML: nothing downloads until the wall
-    // is about to be seen, and never before the page itself finished loading.
-    const arm = (v: HTMLVideoElement) => {
-      if (v.dataset.armed) return;
-      v.dataset.armed = "1";
-      v.poster = v.dataset.poster ?? "";
-      v.src = v.dataset.src ?? "";
-    };
+    let stop: (() => void) | undefined;
     const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          const v = e.target as HTMLVideoElement;
-          if (e.target === root) {
-            root.setAttribute("data-offscreen", e.isIntersecting ? "false" : "true");
-            continue;
-          }
-          if (e.isIntersecting) {
-            arm(v);
-            v.play().catch(() => {});
-          } else {
-            v.pause();
-          }
-        }
-      },
-      { rootMargin: "200px 0px" },
+      ([e]) => root.setAttribute("data-offscreen", e.isIntersecting ? "false" : "true"),
+      { rootMargin: "400px 0px" },
     );
-    let started = false;
+    io.observe(root);
     const start = () => {
-      if (started) return;
-      started = true;
-      videos.forEach((v) => io.observe(v));
-      io.observe(root);
+      const touch = window.matchMedia("(pointer: coarse)").matches;
+      const slots = Array.from(root.querySelectorAll<HTMLElement>("[data-clip]"));
+      stop = liveClips(slots, touch ? MAX_CLIPS.touch : MAX_CLIPS.desktop);
     };
+    // never before the page itself finished loading
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => {
       window.removeEventListener("load", start);
       io.disconnect();
+      stop?.();
     };
   }, [reduced]);
 
@@ -84,6 +66,7 @@ export function ViralWall({
     <div
       ref={wallRef}
       aria-hidden
+      data-wall
       className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
       style={{ opacity: intensity }}
     >
@@ -114,7 +97,7 @@ export function ViralWall({
               {/* two copies: the track loops seamlessly at -50% */}
               {[...reels, ...reels].map((r, i) => (
                 <div key={`${ci}-${i}`} className="pb-3 sm:pb-5">
-                  <ReelCard reel={r} locale={locale} still={reduced} />
+                  <ReelCard reel={r} locale={locale} column={ci} />
                 </div>
               ))}
             </div>
@@ -125,23 +108,21 @@ export function ViralWall({
   );
 }
 
-function ReelCard({ reel, locale, still }: { reel: ViralReel; locale: Locale; still: boolean }) {
+function ReelCard({ reel, locale, column }: { reel: ViralReel; locale: Locale; column: number }) {
   return (
     <figure className="relative aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-[#0b0c14] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)]">
-      {still ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={`/reels/${reel.slug}.jpg`} alt="" loading="lazy" className="h-full w-full object-cover" />
-      ) : (
-        <video
-          className="h-full w-full object-cover"
-          data-src={`/reels/${reel.slug}.mp4`}
-          data-poster={`/reels/${reel.slug}.jpg`}
-          muted
-          loop
-          playsInline
-          preload="none"
-        />
-      )}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/reels/${reel.slug}.jpg`}
+        alt=""
+        width={240}
+        height={426}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover"
+      />
+      {/* live-clips puts the video here, over its own poster */}
+      <div data-clip={`/reels/${reel.slug}.mp4`} data-column={column} className="absolute inset-0" />
       <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 to-transparent" />
       <figcaption className="absolute inset-x-2 bottom-2">
         <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 font-mono text-[0.62rem] font-semibold text-white ring-1 ring-white/15 sm:text-[0.7rem]">

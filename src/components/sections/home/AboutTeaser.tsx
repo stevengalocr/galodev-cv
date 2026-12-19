@@ -4,6 +4,7 @@ import type { Dict } from "@/lib/i18n/dictionaries";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Portrait } from "@/components/ui/Portrait";
+import { LateBackdrop } from "@/components/motion/Decorative";
 import { ProjectsBackdrop } from "@/components/motion/ProjectsBackdrop";
 import { SocialStats } from "./SocialStats";
 
@@ -16,7 +17,9 @@ export function AboutTeaser({ locale, dict }: { locale: Locale; dict: Dict }) {
   return (
     <section className="relative isolate overflow-hidden px-5 py-14 sm:px-8 sm:py-24">
       {/* everything shipped so far, sliding behind the person who built it */}
-      <ProjectsBackdrop />
+      <LateBackdrop>
+        <ProjectsBackdrop />
+      </LateBackdrop>
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(80%_70%_at_30%_50%,rgba(8,9,15,0.82),rgba(8,9,15,0.45)_70%,rgba(8,9,15,0.2))]"

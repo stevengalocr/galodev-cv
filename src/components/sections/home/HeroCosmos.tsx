@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dict } from "@/lib/i18n/dictionaries";
-import { EASE } from "@/lib/motion/easings";
 import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { Decorative } from "@/components/motion/Decorative";
 import { Globe } from "@/components/motion/Globe";
 import { PauseOffscreen } from "@/lib/motion/offscreen";
 import { MindRing } from "./HeroMind";
@@ -46,15 +46,12 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
       <div className="relative mx-auto grid w-full max-w-page items-center gap-7 sm:gap-10 lg:grid-cols-[1fr_1fr] xl:gap-4">
         {/* ── copy ─────────────────────────────────────────────── */}
         <div className="relative z-10 order-2 lg:order-1">
-          <motion.p
-            initial={reduced ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE.out }}
-            className="mono-label mb-4 flex items-center gap-2 sm:mb-6"
+          <p
+            className="rise mono-label mb-4 flex items-center gap-2 sm:mb-6"
           >
             <span className="inline-block h-px w-8 bg-accent" />
             {dict.home.role} · Costa Rica
-          </motion.p>
+          </p>
 
           <h1 className="select-none font-semibold leading-none">
             <span className="sr-only">Steven Galo · GaloDev</span>
@@ -64,15 +61,13 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
               className="flex flex-wrap font-mono text-[clamp(1rem,2.8vw,1.7rem)] font-medium uppercase tracking-[0.42em] text-muted"
             >
               {FIRST.split("").map((ch, i) => (
-                <motion.span
+                <span
                   key={i}
-                  initial={reduced ? false : { opacity: 0, y: "0.4em" }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, ease: EASE.out, delay: 0.08 + i * 0.04 }}
-                  className="inline-block"
+                  className="rise-letter inline-block"
+                  style={{ animationDuration: "0.55s", animationDelay: `${0.08 + i * 0.04}s` }}
                 >
                   {ch === " " ? " " : ch}
-                </motion.span>
+                </span>
               ))}
             </span>
             {/* GALODEV — el que sobresale */}
@@ -81,24 +76,19 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
               className="mt-1 flex flex-wrap text-[clamp(2.75rem,8.2vw,7.5rem)] tracking-tighter"
             >
               {LAST.split("").map((ch, i) => (
-                <motion.span
+                <span
                   key={i}
-                  initial={reduced ? false : { opacity: 0, y: "0.4em" }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, ease: EASE.out, delay: 0.5 + i * 0.07 }}
-                  className="inline-block"
+                  className="rise-letter inline-block"
+                  style={{ animationDuration: "0.8s", animationDelay: `${0.5 + i * 0.07}s` }}
                 >
                   {ch}
-                </motion.span>
+                </span>
               ))}
             </span>
           </h1>
 
-          <motion.div
-            initial={reduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE.out, delay: 0.55 }}
-            className="mt-4 flex max-w-xl flex-col gap-4 sm:mt-7 sm:gap-8"
+          <div
+            className="rise mt-4 flex max-w-xl flex-col gap-4 sm:mt-7 sm:gap-8"
           >
             <p className="text-pretty text-base text-muted sm:text-xl">{dict.home.heroLead}</p>
             <div className="flex flex-wrap items-center gap-3">
@@ -115,7 +105,7 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
                 </Button>
               </Magnetic>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* ── the Earth and the phrase ──────────────── */}
@@ -137,13 +127,19 @@ export function HeroCosmos({ locale, dict }: { locale: Locale; dict: Dict }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/globe-still.webp"
+                srcSet="/globe-still-560.webp 560w, /globe-still.webp 960w"
+                sizes="(min-width: 1024px) min(43vw, 620px), min(74vw, 40svh)"
+                width={960}
+                height={960}
                 alt=""
                 aria-hidden
                 fetchPriority="high"
                 decoding="async"
                 className={`pointer-events-none absolute inset-0 h-full w-full ${globeLive ? "invisible" : ""}`}
               />
-              <Globe onLive={setGlobeLive} />
+              <Decorative>
+                <Globe onLive={setGlobeLive} />
+              </Decorative>
               {/* rim light on the lit side + soft shade on the far side: gives the sphere volume */}
               <div
                 aria-hidden

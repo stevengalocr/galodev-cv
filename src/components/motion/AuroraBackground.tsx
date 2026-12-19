@@ -8,7 +8,7 @@
  */
 export function AuroraBackground() {
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
+    <div aria-hidden className="aurora pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-bg">
       {/* drifting aurora blobs */}
       <div className="absolute -left-[15%] -top-[20%] h-[55vmax] w-[55vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(124,92,255,0.22),transparent_62%)] blur-3xl animate-aurora-drift" />
       <div

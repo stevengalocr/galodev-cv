@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { fontVariables } from "@/lib/fonts";
 import { HOME_SEO, pageMetadata } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { AuroraBackground } from "@/components/motion/AuroraBackground";
@@ -35,15 +36,19 @@ export default async function LocaleLayout({
   const dict = getDictionary(locale);
 
   return (
-    <SmoothScroll>
-      <AuroraBackground />
-      <CursorGlow />
-      <ScrollProgress />
-      <Nav locale={locale} dict={dict} />
-      <main id="content" className="relative">
-        {children}
-      </main>
-      <Footer locale={locale} dict={dict} />
-    </SmoothScroll>
+    <html lang={locale} className={fontVariables}>
+      <body className="bg-bg font-sans text-text antialiased">
+        <SmoothScroll>
+          <AuroraBackground />
+          <CursorGlow />
+          <ScrollProgress />
+          <Nav locale={locale} dict={dict} />
+          <main id="content" className="relative">
+            {children}
+          </main>
+          <Footer locale={locale} dict={dict} />
+        </SmoothScroll>
+      </body>
+    </html>
   );
 }

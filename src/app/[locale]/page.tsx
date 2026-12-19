@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { Decorative } from "@/components/motion/Decorative";
 import { Starfield } from "@/components/motion/Starfield";
 import { HeroCosmos } from "@/components/sections/home/HeroCosmos";
 import { SkillsJourney } from "@/components/sections/home/SkillsJourney";
@@ -23,7 +24,9 @@ export default async function HomePage({
     <>
       {/* Deep-space backdrop: paints over the layout aurora on the home only
           (same stacking layer, later in DOM, opaque base). */}
-      <Starfield />
+      <Decorative>
+        <Starfield />
+      </Decorative>
       <HeroCosmos locale={locale} dict={dict} />
       <Seam />
       <SkillsJourney locale={locale} dict={dict} />

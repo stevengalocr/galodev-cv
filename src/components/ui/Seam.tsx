@@ -75,8 +75,8 @@ export function TalkSeam({ locale, className }: { locale: Locale; className?: st
         <Line side="right" reduced={reduced} />
       </div>
       <motion.div
-        initial={reduced ? false : { opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduced ? false : { y: 10 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.2 }}
         className="relative mx-auto flex max-w-xl flex-col items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0b0c14] px-5 py-4 text-center sm:flex-row sm:justify-between sm:gap-6 sm:rounded-full sm:py-3 sm:pl-6 sm:pr-2 sm:text-left"

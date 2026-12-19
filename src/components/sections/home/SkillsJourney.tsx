@@ -9,6 +9,7 @@ import { EASE } from "@/lib/motion/easings";
 import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { LateBackdrop } from "@/components/motion/Decorative";
 import { ViralWall } from "@/components/motion/ViralWall";
 import { SERIES_VIEWS, SOCIAL_ACCOUNTS, VIRAL_REELS, compactNumber } from "@/content/social";
 
@@ -147,7 +148,9 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
       {/* the reels that brought the audience, drifting behind the path */}
       {/* wall + veils dissolve into the stars at both ends: no hard edge */}
       <div className="absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_80%,transparent)]">
-        <ViralWall locale={locale} intensity={0.8} />
+        <LateBackdrop>
+          <ViralWall locale={locale} intensity={0.8} />
+        </LateBackdrop>
         <div
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,9,15,0.4)_0%,rgba(8,9,15,0.56)_30%,rgba(8,9,15,0.64)_100%)]"

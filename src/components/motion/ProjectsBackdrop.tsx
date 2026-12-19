@@ -8,7 +8,7 @@ import { PauseOffscreen } from "@/lib/motion/offscreen";
  * between them in outline type. Decorative only; CSS animation, no JS.
  */
 export function ProjectsBackdrop() {
-  const shots = PROJECTS.flatMap((p) => [`/work/${p.slug}/desktop.webp`, `/work/${p.slug}/mobile.webp`]);
+  const shots = PROJECTS.flatMap((p) => [`/work/${p.slug}/desktop-thumb.webp`, `/work/${p.slug}/mobile-thumb.webp`]);
   const rowA = shots.filter((_, i) => i % 2 === 0);
   const rowB = shots.filter((_, i) => i % 2 === 1).concat(rowA.slice(0, 2));
   const names = [...PROJECTS.map((p) => p.name), ...EXTRA_BUILDS.map((b) => b.name)];
@@ -25,6 +25,8 @@ export function ProjectsBackdrop() {
             <img
               src={src}
               alt=""
+              width={src.includes("desktop") ? 717 : 207}
+              height={448}
               loading="lazy"
               decoding="async"
               className={`${tall ? "h-40 sm:h-56" : "h-32 sm:h-44"} w-auto rounded-xl border border-white/10 object-cover`}
@@ -36,7 +38,7 @@ export function ProjectsBackdrop() {
   );
 
   return (
-    <PauseOffscreen className="pointer-events-none absolute inset-0 -z-20 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_78%,transparent)]">
+    <PauseOffscreen wall className="pointer-events-none absolute inset-0 -z-20 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_78%,transparent)]">
       <div className="absolute -inset-x-[15%] -inset-y-[6%] flex -rotate-6 flex-col justify-evenly gap-4 opacity-[0.24] sm:gap-6">
         <Row items={rowA} seconds={70} />
         <p

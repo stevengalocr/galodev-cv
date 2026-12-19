@@ -38,7 +38,14 @@ export function Starfield() {
   // Rendered straight into <body>: the page template animates with a transform,
   // and a transformed ancestor would turn `position: fixed` into page-tall absolute.
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    // this sky covers the layout aurora: stop drawing the one nobody sees
+    document.documentElement.dataset.sky = "stars";
+    return () => {
+      delete document.documentElement.dataset.sky;
+    };
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -68,7 +75,18 @@ export function Starfield() {
       }));
     };
 
+    let max = 0;
+    let shownScroll = -1;
+    const measure = () => {
+      max = document.documentElement.scrollHeight - window.innerHeight;
+      shownScroll = -1;
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
+
     const resize = () => {
+      // phones fire resize when the address bar hides: same sky, nothing to redo
+      if (canvas.width === Math.floor(canvas.clientWidth * dpr) && canvas.height === Math.floor(canvas.clientHeight * dpr)) return;
       canvas.width = Math.floor(canvas.clientWidth * dpr);
       canvas.height = Math.floor(canvas.clientHeight * dpr);
       seed();
@@ -80,8 +98,8 @@ export function Starfield() {
       scrollDrift = window.scrollY * 0.02;
       // the lights span taller than the screen and slide with page progress,
       // so the colour of the sky changes as you travel down the page
-      if (nebulaRef.current) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (nebulaRef.current && shownScroll !== window.scrollY) {
+        shownScroll = window.scrollY;
         const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
         nebulaRef.current.style.transform = `translate3d(0, ${-progress * 44}%, 0)`;
       }
@@ -136,8 +154,13 @@ export function Starfield() {
       ctx.globalAlpha = 1;
     };
 
+    // a twinkle needs no more than 30 frames; 60 only while the page moves
+    let painted = 0;
     const loop = (t: number) => {
-      if (!document.hidden) paint(t);
+      if (!document.hidden && (shownScroll !== window.scrollY || t - painted > 30)) {
+        painted = t;
+        paint(t);
+      }
       raf = requestAnimationFrame(loop);
     };
 
@@ -152,6 +175,7 @@ export function Starfield() {
 
     return () => {
       cancelAnimationFrame(raf);
+      ro.disconnect();
       window.removeEventListener("resize", resize);
     };
   }, [reduced, mounted]);
@@ -165,12 +189,12 @@ export function Starfield() {
 
       {/* nebula lights: soft gradients (no blur filter), drifting on transform only */}
       <div ref={nebulaRef} className="absolute inset-x-0 top-0 h-[180%] will-change-transform">
-        <div className="absolute left-[-18%] top-[-8%] h-[75vmax] w-[75vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(79,93,255,0.30),rgba(79,93,255,0.09)_42%,transparent_68%)] motion-safe:[animation:nebula-a_34s_ease-in-out_infinite]" />
-        <div className="absolute right-[-6%] top-[-12%] h-[38vmax] w-[38vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(232,180,90,0.13),transparent_66%)] motion-safe:[animation:nebula-b_29s_ease-in-out_infinite]" />
-        <div className="absolute right-[-16%] top-[24%] h-[66vmax] w-[66vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(34,184,207,0.20),rgba(34,184,207,0.06)_44%,transparent_68%)] motion-safe:[animation:nebula-b_41s_ease-in-out_infinite]" />
-        <div className="absolute left-[-12%] top-[48%] h-[70vmax] w-[70vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.24),rgba(139,92,246,0.07)_44%,transparent_68%)] motion-safe:[animation:nebula-a_47s_ease-in-out_infinite_reverse]" />
-        <div className="absolute right-[-10%] top-[70%] h-[60vmax] w-[60vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(240,180,90,0.14),rgba(240,180,90,0.04)_44%,transparent_68%)] motion-safe:[animation:nebula-b_37s_ease-in-out_infinite_reverse]" />
-        <div className="absolute left-[18%] top-[84%] h-[52vmax] w-[52vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(79,93,255,0.22),transparent_66%)] motion-safe:[animation:nebula-a_31s_ease-in-out_infinite]" />
+        <div className="absolute left-[-18%] top-[-8%] h-[75vmax] w-[75vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(79,93,255,0.30),rgba(79,93,255,0.09)_42%,transparent_68%)] [@media(hover:hover)_and_(pointer:fine)]:motion-safe:[animation:nebula-a_34s_ease-in-out_infinite]" />
+        <div className="absolute right-[-6%] top-[-12%] h-[38vmax] w-[38vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(232,180,90,0.13),transparent_66%)] [@media(hover:hover)_and_(pointer:fine)]:motion-safe:[animation:nebula-b_29s_ease-in-out_infinite]" />
+        <div className="absolute right-[-16%] top-[24%] h-[66vmax] w-[66vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(34,184,207,0.20),rgba(34,184,207,0.06)_44%,transparent_68%)] [@media(hover:hover)_and_(pointer:fine)]:motion-safe:[animation:nebula-b_41s_ease-in-out_infinite]" />
+        <div className="absolute left-[-12%] top-[48%] h-[70vmax] w-[70vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.24),rgba(139,92,246,0.07)_44%,transparent_68%)] [@media(hover:hover)_and_(pointer:fine)]:motion-safe:[animation:nebula-a_47s_ease-in-out_infinite_reverse]" />
+        <div className="absolute right-[-10%] top-[70%] h-[60vmax] w-[60vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(240,180,90,0.14),rgba(240,180,90,0.04)_44%,transparent_68%)] [@media(hover:hover)_and_(pointer:fine)]:motion-safe:[animation:nebula-b_37s_ease-in-out_infinite_reverse]" />
+        <div className="absolute left-[18%] top-[84%] h-[52vmax] w-[52vmax] rounded-full bg-[radial-gradient(circle_at_center,rgba(79,93,255,0.22),transparent_66%)] [@media(hover:hover)_and_(pointer:fine)]:motion-safe:[animation:nebula-a_31s_ease-in-out_infinite]" />
       </div>
 
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />

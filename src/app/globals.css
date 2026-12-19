@@ -8,7 +8,7 @@
   --surface-2: #16161f;
   --text: #ecedf2;
   --muted: #9aa0b2;
-  --faint: #5b6072;
+  --faint: #7f869a;
   --border: #23232f;
   /* Default accent (neutral cyan-white); case studies override via inline style. */
   --accent: #8b8fa3;
@@ -208,6 +208,46 @@ body {
 [data-offscreen="true"],
 [data-offscreen="true"] * {
   animation-play-state: paused !important;
+}
+
+/* The big decorative walls also give their memory back while nobody sees them. */
+[data-wall][data-offscreen="true"] {
+  visibility: hidden;
+}
+
+/* The home paints its own opaque sky over the aurora: do not draw both. */
+[data-sky="stars"] .aurora {
+  display: none;
+}
+
+/* Entrances in plain CSS: they run without JavaScript and leave nothing behind.
+   What has to be read only slides; opacity is for the decorative letters. */
+@keyframes rise {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+}
+@keyframes rise-letter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.4em, 0);
+  }
+}
+.rise {
+  animation: rise 600ms var(--ease-out);
+}
+.page-in {
+  animation: rise 450ms var(--ease-out);
+}
+.rise-letter {
+  animation: rise-letter 600ms var(--ease-out) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .page-in,
+  .rise-letter {
+    animation: none;
+  }
 }
 
 /* The phrase around the planet: one very slow turn, against the planet's. */
