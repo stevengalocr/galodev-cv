@@ -17,19 +17,40 @@ const RADIUS = 0.4;
 /** Calm self-rotation, rad per ms: one turn every ~70 s. */
 const CRUISE = 0.00009;
 
-/** Without a graphics card the live globe would only stutter: the still is better. */
-function hasRealGpu() {
+const GPU_PROBE = `
+  let real = false;
   try {
-    const gl = document.createElement("canvas").getContext("webgl", { failIfMajorPerformanceCaveat: true });
-    if (!gl) return false;
-    // some browsers emulate the card in software and still say yes: ask its name
-    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const gl = new OffscreenCanvas(1, 1).getContext("webgl", { failIfMajorPerformanceCaveat: true });
+    const info = gl && gl.getExtension("WEBGL_debug_renderer_info");
     const name = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
-    gl.getExtension("WEBGL_lose_context")?.loseContext();
-    return !/swiftshader|llvmpipe|softpipe|basic render|software/i.test(name);
-  } catch {
-    return false;
-  }
+    real = !!gl && !/swiftshader|llvmpipe|softpipe|basic render|software/i.test(name);
+  } catch {}
+  postMessage(real);
+`;
+
+/**
+ * Without a graphics card the live globe would only stutter: the still is better.
+ * Chromium emulates the card in software and still says yes, so ask its name, and
+ * do it in a worker because that emulation takes a second to start. Safari and
+ * Firefox go straight on.
+ */
+function hasRealGpu(): Promise<boolean> {
+  if (!("userAgentData" in navigator) || typeof OffscreenCanvas === "undefined") return Promise.resolve(true);
+  return new Promise((resolve) => {
+    try {
+      const url = URL.createObjectURL(new Blob([GPU_PROBE], { type: "text/javascript" }));
+      const worker = new Worker(url);
+      const done = (real: boolean) => {
+        worker.terminate();
+        URL.revokeObjectURL(url);
+        resolve(real);
+      };
+      worker.onmessage = (e) => done(e.data === true);
+      worker.onerror = () => done(true);
+    } catch {
+      resolve(true);
+    }
+  });
 }
 
 /**
@@ -57,8 +78,8 @@ export function Globe({
     let cancelled = false;
     let teardown: (() => void) | undefined;
 
-    const start = () => {
-      if (cancelled || !hasRealGpu()) return; // the still stays
+    const start = async () => {
+      if (!(await hasRealGpu()) || cancelled) return; // the still stays
       const view = { ...REST };
       const vel = { phi: 0, theta: 0 }; // rad per ms
       let width = canvas.offsetWidth;
