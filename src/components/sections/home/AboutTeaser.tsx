@@ -22,7 +22,7 @@ export function AboutTeaser({ locale, dict }: { locale: Locale; dict: Dict }) {
       </LateBackdrop>
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(80%_70%_at_30%_50%,rgba(8,9,15,0.82),rgba(8,9,15,0.45)_70%,rgba(8,9,15,0.2))]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(80%_70%_at_30%_50%,rgba(8,9,15,0.82),rgba(8,9,15,0.45)_70%,rgba(8,9,15,0.2))] [mask-image:linear-gradient(to_bottom,transparent,#000_22%,#000_78%,transparent)]"
       />
 
       <div className="mx-auto grid max-w-page items-center gap-7 sm:grid-cols-[auto_1fr] sm:gap-14">

@@ -90,23 +90,22 @@ export function SocialStats({ locale }: { locale: Locale }) {
                   {compactNumber(c.extra.value, locale)} {c.extra.unit}
                 </span>
               )}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -bottom-8 -right-8 h-20 w-20 rounded-full opacity-20 blur-2xl"
-                style={{ background: c.tone }}
-              />
             </>
           );
+          // painted as a gradient, not a blurred layer: Safari let the blur out of the rounded corner
+          const glow = {
+            backgroundImage: `radial-gradient(7rem 5rem at 100% 100%, color-mix(in srgb, ${c.tone} 20%, transparent), transparent)`,
+          };
           const cls =
             "group relative block overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0c14]/85 p-3.5 transition-colors duration-200 sm:p-4";
           return (
             <li key={c.key} className={c.key === "auto" ? "col-span-2 sm:col-span-1" : undefined}>
               {c.href ? (
-                <a href={c.href} target="_blank" rel="noopener noreferrer" className={`${cls} hover:border-white/20`}>
+                <a href={c.href} target="_blank" rel="noopener noreferrer" style={glow} className={`${cls} hover:border-white/20`}>
                   {body}
                 </a>
               ) : (
-                <div className={cls}>{body}</div>
+                <div style={glow} className={cls}>{body}</div>
               )}
             </li>
           );
