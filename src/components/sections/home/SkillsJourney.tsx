@@ -56,7 +56,7 @@ const MILESTONES: Milestone[] = [
     ],
   },
   {
-    year: "2020",
+    year: "2022",
     org: "Freelance",
     note: {
       es: "Páginas web, tiendas e-commerce y documentación — los clientes llegaron por el contenido.",
