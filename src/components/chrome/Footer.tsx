@@ -9,12 +9,16 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dict }) {
       <div aria-hidden className="mx-auto h-px max-w-page bg-gradient-to-r from-transparent via-white/15 to-transparent" />
       <div className="mx-auto flex max-w-page flex-col gap-8 px-5 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div>
-          <p className="flex flex-col leading-none">
-            <span className="text-sm font-semibold tracking-tight">Steven Galo</span>
-            <span className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.22em] text-faint">
-              GaloDev
-            </span>
-          </p>
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element -- mismo archivo que el menú, ya en caché */}
+            <img src="/brand/memoji-96.webp" alt="" width={40} height={40} loading="lazy" className="h-10 w-10 rounded-full" />
+            <p className="flex flex-col leading-none">
+              <span className="text-sm font-semibold tracking-tight">Steven Galo</span>
+              <span className="mt-1 font-mono text-[0.6rem] uppercase tracking-[0.22em] text-faint">
+                GaloDev
+              </span>
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-col gap-4 sm:items-end">

@@ -16,7 +16,7 @@ puede aportar.
 
 ## 2. Open Graph e íconos
 
-Listos (18 dic 2026): `public/og/*.jpg`, `src/app/favicon.ico`, `icon.svg`, `apple-icon.png`, `public/icons/`. Los textos por página viven en `src/lib/seo.ts`.
+Listos (18 dic 2026): `public/og/*.jpg`, `src/app/favicon.ico`, `icon.png`, `apple-icon.png`, `public/icons/` y `public/brand/` (Memoji de Steven desde el 22 dic; fuente en `claude-proyectos/materiales/galodev/icono-memoji/`). Los textos por página viven en `src/lib/seo.ts`.
 
 ## 3. Favicon / PWA (opcional, recomendado)
 
@@ -71,7 +71,7 @@ Copia `.env.example` → `.env.local` y completa:
 3. `RESEND_API_KEY` para el formulario.
 4. (Después / opcional) **12 capturas** para las páginas de producto.
 5. (Opcional) 5 imágenes **OG**.
-6. ✅ Listo: URLs de producto, LinkedIn, Instagram (+6k), favicon (`icon.svg`).
+6. ✅ Listo: URLs de producto, LinkedIn, Instagram (+6k), favicon (Memoji, `icon.png`).
 
 > Pendiente futuro (en mente, no ahora): sección **Clientes** con sus links.
 
