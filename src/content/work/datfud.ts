@@ -5,19 +5,19 @@ export const datfud: Project = {
   name: "DataFud",
   accent: "#E0B04A",
   year: "2026",
-  status: { es: "v1.0.1 · Producción", en: "v1.0.1 · Production" },
+  status: { es: "v1.20.2 · Producción", en: "v1.20.2 · Production" },
   liveUrl: "https://datafud.com",
   kind: {
     es: "SaaS multi-tenant · Menú digital QR",
     en: "Multi-tenant SaaS · QR digital menu",
   },
   tagline: {
-    es: "El comensal pide desde su mesa por QR; el restaurante opera en tiempo real.",
-    en: "Diners order from their table by QR; the restaurant runs in real time.",
+    es: "La carta digital con QR para sodas, cafeterías y restaurantes.",
+    en: "The QR digital menu for cafés and restaurants.",
   },
   summary: {
-    es: "Menú digital con QR y NFC para sodas, cafeterías y restaurantes. El comensal pide desde la mesa y la cocina lo ve al instante.",
-    en: "QR and NFC digital menu for cafés and restaurants. Diners order from the table and the kitchen sees it instantly.",
+    es: "Menú digital con QR y NFC para sodas, cafeterías y restaurantes. El comensal pide desde la mesa y el local sigue cada orden en su panel hasta cobrarla.",
+    en: "QR and NFC digital menu for cafés and restaurants. Diners order from the table and the venue follows each order in its panel until it is paid.",
   },
   highlights: [
     { es: "Multi-tenant aislado con RLS", en: "Multi-tenant, isolated with RLS" },
@@ -30,16 +30,16 @@ export const datfud: Project = {
   },
   solution: [
     {
-      es: "Menú virtual por QR/NFC: /m/[tenant]/[mesa]. El comensal navega, arma su pedido y lo envía sin instalar nada ni iniciar sesión.",
-      en: "Virtual QR/NFC menu at /m/[tenant]/[table]. The diner browses, builds an order and submits it — no install, no login.",
+      es: "Menú por QR y NFC: el comensal navega, elige opciones y extras, y envía su orden sin instalar nada ni iniciar sesión.",
+      en: "QR and NFC menu: the diner browses, picks options and extras, and sends the order with no install and no login.",
     },
     {
       es: "Panel del restaurante: gestión de menú, mesas/QR, comandas en vivo (tablero kanban), reportes y configuración de marca, idioma y moneda.",
       en: "Restaurant panel: menu management, tables/QR, live order board (kanban), reports, and brand/language/currency settings.",
     },
     {
-      es: "Panel super-admin: tenants, planes, pagos y cargos (implementación / NFC), con métricas de toda la plataforma.",
-      en: "Super-admin panel: tenants, plans, payments and charges (setup / NFC), with platform-wide metrics.",
+      es: "Panel super-admin: locales, planes y cobros. La activación se paga con un enlace y se confirma sola por webhook firmado.",
+      en: "Super-admin panel: venues, plans and billing. Activation is paid through a link and confirmed by a signed webhook.",
     },
     {
       es: "Multi-idioma, multi-moneda y temas por local — un solo deployment sirve a muchos restaurantes.",
@@ -79,6 +79,13 @@ export const datfud: Project = {
       },
     },
     {
+      title: { es: "El esquema se prueba antes de publicar", en: "The schema is tested before release" },
+      body: {
+        es: "Las políticas RLS, las funciones y el aislamiento entre locales corren contra un Postgres en memoria en cada push. Un cambio que abra datos de otro local no llega a producción.",
+        en: "RLS policies, functions and isolation between venues run against an in-memory Postgres on every push. A change that exposes another venue's data does not reach production.",
+      },
+    },
+    {
       title: { es: "Límites de plan en la base de datos", en: "Plan limits in the database" },
       body: {
         es: "Triggers enforce_plan_limit('max_products' | 'max_categories' | 'max_tables') hacen cumplir los planes en Postgres — imposible saltarlos desde el frontend.",
@@ -94,16 +101,16 @@ export const datfud: Project = {
   ],
   metrics: [
     { label: { es: "Vistas por rol", en: "Role views" }, value: "4" },
-    { label: { es: "RPCs de seguridad", en: "Security RPCs" }, value: "2" },
+    { label: { es: "Comprobaciones del esquema", en: "Schema checks" }, value: "61" },
     { label: { es: "Idiomas / monedas", en: "Languages / currencies" }, value: "3 / LATAM" },
   ],
   stack: [
     "Next.js 15", "React 19", "TypeScript", "Supabase", "PostgreSQL/RLS",
-    "SECURITY DEFINER RPCs", "Tailwind", "qrcode", "Zod", "Vercel",
+    "SECURITY DEFINER RPCs", "Tailwind", "qrcode", "Zod", "ONVO Pay", "Resend", "Playwright", "Vercel",
   ],
   screenshots: [
     { src: "/work/datfud/desktop.webp", device: "desktop", alt: { es: "Portada de DataFud", en: "DataFud landing page" } },
-    { src: "/work/datfud/detail.webp", device: "desktop", alt: { es: "Panel del restaurante con órdenes en vivo", en: "Restaurant panel with live orders" } },
+    { src: "/work/datfud/detail.webp", device: "desktop", alt: { es: "Panel del restaurante con órdenes en vivo, datos de ejemplo", en: "Restaurant panel with live orders, sample data" } },
     { src: "/work/datfud/mobile.webp", device: "mobile", alt: { es: "DataFud en el teléfono", en: "DataFud on a phone" } },
   ],
 };

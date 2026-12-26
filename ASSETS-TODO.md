@@ -1,6 +1,6 @@
 # ASSETS-TODO — qué falta y dónde va exactamente
 
-Las capturas e íconos de los seis productos ya son reales: se tomaron de los sitios en
+Las capturas e íconos de los cuatro productos ya son reales: se tomaron de los sitios en
 vivo y están en `public/work/<slug>/`. Lo que sigue pendiente es lo que solo Steven
 puede aportar.
 
@@ -45,7 +45,7 @@ Listos (18 dic 2026): `public/og/*.jpg`, `src/app/favicon.ico`, `icon.png`, `app
 | Seltter | `https://seltter.com` | ✅ |
 | DataFud | `https://datafud.com` | ✅ |
 | BilBildin | `https://bilbildin.com` | ✅ |
-| CoinDev | `https://coindev.app` | ✅ |
+| Tuanis3D | `https://tuanis3d.com` | ✅ |
 
 ---
 

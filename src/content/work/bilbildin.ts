@@ -5,24 +5,24 @@ export const bilbildin: Project = {
   name: "BilBildin",
   accent: "#C9F24E",
   year: "2026",
-  status: { es: "v1.0.1 · Producción", en: "v1.0.1 · Production" },
+  status: { es: "v1.4.2 · Producción", en: "v1.4.2 · Production" },
   liveUrl: "https://bilbildin.com",
   kind: {
-    es: "SaaS multi-tenant · E-commerce + ganancia",
-    en: "Multi-tenant SaaS · E-commerce + profit",
+    es: "SaaS · Tienda por módulos",
+    en: "SaaS · Modular online store",
   },
   tagline: {
-    es: "Sabe cuánto ganas. Hoy. No al final del mes.",
-    en: "It knows what you earn. Today. Not at month's end.",
+    es: "Todo lo que tu tienda en línea necesita.",
+    en: "Everything your online store needs.",
   },
   summary: {
-    es: "Tienda en línea con la marca de cada negocio y un panel simple para productos, pedidos e inventario. El dueño ve su ganancia real, no solo las ventas.",
-    en: "An online store under each business's own brand, with a simple panel for products, orders and inventory. Owners see real profit, not just sales.",
+    es: "Tienda, catálogo, fotos, publicaciones, pedidos y ventas en un solo lugar, con bots de IA que atienden. Cada negocio contrata todo o solo el módulo que le falta.",
+    en: "Store, catalog, photos, posts, orders and sales in one place, with AI bots that answer customers. Each business takes everything or just the module it is missing.",
   },
   highlights: [
     { es: "Tiendas con dominio propio", en: "Stores on their own domain" },
-    { es: "Inventario que se descuenta solo", en: "Inventory that updates itself" },
-    { es: "Español, inglés y portugués", en: "Spanish, English and Portuguese" },
+    { es: "Módulos juntos o sueltos", en: "Modules together or on their own" },
+    { es: "Ganancia real, no solo ventas", en: "Real profit, not just sales" },
   ],
   problem: {
     es: "Los micro y pequeños negocios de LATAM venden mucho por WhatsApp e Instagram pero rara vez saben cuánto ganan: pedidos dispersos, inventario en la cabeza, costos y precios sin control y cero datos para decidir.",
@@ -38,8 +38,8 @@ export const bilbildin: Project = {
       en: "Admin panel showing real profit (revenue − cost) per sale, product CRUD with cost/margin, an order state machine, inventory with history, customers and reports.",
     },
     {
-      es: "Plataforma super-admin: alta, activación y bloqueo de negocios, cobros y gestión de leads.",
-      en: "Super-admin platform: onboarding, activation and blocking of businesses, billing and lead management.",
+      es: "Armador: el negocio elige sus módulos y ve el total al momento. Bots, fotos y publicaciones se montan al contratarlos, con la fecha confirmada antes de cobrar.",
+      en: "Plan builder: the business picks its modules and sees the total right away. Bots, photos and posts are set up on order, with the date confirmed before charging.",
     },
     {
       es: "Multi-idioma (ES/EN/PT), multi-moneda y pagos locales (SINPE, transferencia/link, efectivo).",
@@ -98,16 +98,16 @@ export const bilbildin: Project = {
   ],
   metrics: [
     { label: { es: "Idiomas", en: "Languages" }, value: "ES · EN · PT" },
-    { label: { es: "Listo en", en: "Live in" }, value: "48h" },
+    { label: { es: "Tiendas propias en producción", en: "Own stores in production" }, value: "3" },
     { label: { es: "Ganancia", en: "Profit" }, value: "= ingresos − costos" },
   ],
   stack: [
     "Next.js 15", "React 19", "TypeScript", "Supabase", "PostgreSQL/RLS",
-    "i18n ES/EN/PT", "Tailwind", "lucide-react", "Vercel",
+    "i18n ES/EN/PT", "Claude API", "WhatsApp Cloud API", "Tailwind", "Playwright", "Vercel",
   ],
   screenshots: [
-    { src: "/work/bilbildin/desktop.webp", device: "desktop", alt: { es: "Portada de BilBildin con la tienda demo", en: "BilBildin landing with the demo store" } },
-    { src: "/work/bilbildin/detail.webp", device: "desktop", alt: { es: "Lo que incluye cada tienda", en: "What every store includes" } },
+    { src: "/work/bilbildin/desktop.webp", device: "desktop", alt: { es: "Portada de BilBildin", en: "BilBildin landing page" } },
+    { src: "/work/bilbildin/detail.webp", device: "desktop", alt: { es: "Los módulos de BilBildin, con un negocio de ejemplo", en: "BilBildin modules, shown with a sample business" } },
     { src: "/work/bilbildin/mobile.webp", device: "mobile", alt: { es: "BilBildin en el teléfono", en: "BilBildin on a phone" } },
   ],
 };

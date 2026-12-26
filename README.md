@@ -2,7 +2,7 @@
 
 Portafolio personal de **Steven** (ingeniero full-stack, marca GaloDev). Bilingüe
 ES/EN, dark "technical", con un sistema de movimiento "Living Blueprint". Presenta
-seis productos reales (Seltter, DataFud, BilBildin, Tuanis3D, CoinDev, DevLoaders) como case studies de ingeniería.
+cuatro productos reales (Seltter, DataFud, BilBildin, Tuanis3D) como case studies de ingeniería.
 
 ## Stack
 

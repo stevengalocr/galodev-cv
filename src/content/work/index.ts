@@ -2,12 +2,10 @@ import type { Project, ProjectSlug } from "./types";
 import { seltter } from "./seltter";
 import { datfud } from "./datfud";
 import { bilbildin } from "./bilbildin";
-import { coindev } from "./coindev";
 import { tuanis3d } from "./tuanis3d";
-import { devloaders } from "./devloaders";
 
 /** Ordered strongest-first — drives home map order and case-study next links. */
-export const PROJECTS: Project[] = [seltter, datfud, bilbildin, tuanis3d, coindev, devloaders];
+export const PROJECTS: Project[] = [seltter, datfud, bilbildin, tuanis3d];
 
 export const PROJECT_SLUGS: ProjectSlug[] = PROJECTS.map((p) => p.slug);
 

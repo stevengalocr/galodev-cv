@@ -34,6 +34,12 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // CoinDev and DevLoaders left the portfolio (Dec 2026): old links go home.
+  async redirects() {
+    return [
+      { source: "/:locale(es|en)/work/:slug(coindev|devloaders)", destination: "/:locale", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

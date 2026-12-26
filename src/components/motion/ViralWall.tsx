@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { VIRAL_REELS, compactNumber, type ViralReel } from "@/content/social";
+import { VIRAL_REELS, type ViralReel } from "@/content/social";
 import type { Locale } from "@/lib/i18n/config";
 import { usePrefersReducedMotion } from "@/lib/motion/reduced";
 import { liveClips } from "./live-clips";
@@ -125,12 +125,8 @@ function ReelCard({ reel, locale, column }: { reel: ViralReel; locale: Locale; c
       <div data-clip={`/reels/${reel.slug}.mp4`} data-column={column} className="absolute inset-0" />
       <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 to-transparent" />
       <figcaption className="absolute inset-x-2 bottom-2">
-        <span className="inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 font-mono text-[0.62rem] font-semibold text-white ring-1 ring-white/15 sm:text-[0.7rem]">
-          <svg viewBox="0 0 8 10" className="h-2 w-2" aria-hidden><path d="M1 1l6 4-6 4z" fill="currentColor" /></svg>
-          {compactNumber(reel.views, locale)}
-        </span>
-        <span className="mt-1 block truncate font-mono text-[0.55rem] text-white/60 sm:text-[0.62rem]">
-          @galodevcr
+        <span className="block truncate font-mono text-[0.55rem] text-white/60 sm:text-[0.62rem]">
+          @galodev
         </span>
       </figcaption>
     </figure>

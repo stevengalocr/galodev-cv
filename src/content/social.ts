@@ -2,12 +2,29 @@ import type { Bilingual } from "@/lib/i18n/config";
 
 /**
  * Real audience numbers. Nothing here is estimated:
- * - TikTok @galodev: profile capture of 2 Nov 2026 (35.8k followers, 491.6k likes).
- * - Instagram: the account metrics Reelab pulls from the Instagram API
- *   (cut of 17 Dec 2026), last 25 reels of each account.
- * Update the numbers and the date together.
+ * - TikTok @galodev: public profile, read video by video on 25 Dec 2026
+ *   (284 videos; views added from the figure TikTok shows on each one).
+ * - Instagram @galodevcr: followers from the Instagram API (cut of 17 Dec 2026).
+ * Views always come from TikTok: that is where the videos went viral.
+ * Update the numbers and the dates together.
  */
-export const SOCIAL_ASOF = "2026-12-17";
+export const SOCIAL_ASOF = { tiktok: "2026-12-25", instagram: "2026-12-17" };
+
+export const TIKTOK = { views: 5223062, videos: 284, followers: 35600, likes: 492300 };
+
+export interface TopVideo {
+  title: Bilingual;
+  views: number;
+  url: string;
+}
+
+/** The most watched TikToks of the account, most watched first. */
+export const TOP_TIKTOKS: TopVideo[] = [
+  { title: { es: "Páginas para programador", en: "Sites for programmers" }, views: 802200, url: "https://www.tiktok.com/@galodev/video/7215039108052225285" },
+  { title: { es: "Páginas de IA", en: "AI sites" }, views: 626500, url: "https://www.tiktok.com/@galodev/video/7250287740745534725" },
+  { title: { es: "Página de práctica", en: "Practice site" }, views: 392000, url: "https://www.tiktok.com/@galodev/video/7174242297066966278" },
+  { title: { es: "Comandos de programación", en: "Programming shortcuts" }, views: 341900, url: "https://www.tiktok.com/@galodev/video/7160090744940662022" },
+];
 
 export interface SocialAccount {
   platform: "TikTok" | "Instagram";
@@ -25,9 +42,9 @@ export const SOCIAL_ACCOUNTS: SocialAccount[] = [
     platform: "TikTok",
     handle: "@galodev",
     url: "https://www.tiktok.com/@galodev",
-    value: 35800,
-    unit: { es: "seguidores", en: "followers" },
-    extra: { value: 491600, unit: { es: "me gusta", en: "likes" } },
+    value: TIKTOK.views,
+    unit: { es: "vistas", en: "views" },
+    extra: { value: TIKTOK.followers, unit: { es: "seguidores", en: "followers" } },
   },
   {
     platform: "Instagram",
@@ -35,19 +52,15 @@ export const SOCIAL_ACCOUNTS: SocialAccount[] = [
     url: "https://instagram.com/galodevcr",
     value: 6639,
     unit: { es: "seguidores", en: "followers" },
-    extra: { value: 13708, unit: { es: "vistas en 25 reels", en: "views over 25 reels" } },
   },
 ];
 
-/** The automated channels I built and run with my own content pipeline. */
-export const AUTOMATED_VIEWS = {
-  /** @galodevcr + @iadatos + @galogta6, last 25 reels each. */
-  value: 13708 + 25416 + 12873,
-  reels: 75,
-};
+/** The automated channels I built and run with my own content pipeline (last 25 reels of each). */
+export const AUTOMATED = { reels: 75, channels: 3 };
 
 export interface ViralReel {
   slug: string; // /reels/<slug>.mp4 + .jpg
+  /** Instagram views: they only sort the wall, the page shows TikTok's. */
   views: number;
   url: string;
 }
@@ -95,15 +108,13 @@ export const VIRAL_REELS: ViralReel[] = [
   { slug: "pagina-35", views: 2768, url: "https://www.instagram.com/reel/DDgDvZZgZ83/" },
 ];
 
-/** Total views of the series on the wall. */
-export const SERIES_VIEWS = VIRAL_REELS.reduce((sum, r) => sum + r.views, 0);
-
 /** "35,8 mil" / "35.8k" — compact, locale-aware. */
 export function compactNumber(n: number, locale: "es" | "en"): string {
   const group = (x: number) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, locale === "es" ? "." : ",");
   if (n < 10000) return group(Math.round(n));
-  const k = n / 1000;
-  const rounded = Math.round(k * 10) / 10;
+  const million = n >= 1e6;
+  const rounded = Math.round((n / (million ? 1e6 : 1000)) * 10) / 10;
   const txt = locale === "es" ? String(rounded).replace(".", ",") : String(rounded);
+  if (million) return locale === "es" ? `${txt} M` : `${txt}M`;
   return locale === "es" ? `${txt} mil` : `${txt}k`;
 }

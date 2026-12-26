@@ -4,9 +4,7 @@ export type ProjectSlug =
   | "datfud"
   | "seltter"
   | "bilbildin"
-  | "tuanis3d"
-  | "coindev"
-  | "devloaders";
+  | "tuanis3d";
 
 export interface EngineeringChallenge {
   /** Short label, often technical. */

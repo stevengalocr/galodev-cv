@@ -10,7 +10,7 @@ export interface BuildEntry {
   what: Bilingual;
   tech: string;
   kind: BuildKind;
-  /** Set when the entry is one of the six products: links to its case study. */
+  /** Set when the entry is one of the four products: links to its case study. */
   product?: ProjectSlug;
 }
 
@@ -41,15 +41,15 @@ export const BUILD_LOG: BuildEntry[] = [
   { date: "2026-11", name: "GaloDev 4.0", what: { es: "Este portafolio.", en: "This portfolio." }, tech: "Next.js", kind: "portfolio" },
   { date: "2026-08", name: "Fyther Store", what: { es: "Tienda en producción sobre BilBildin.", en: "Store in production on BilBildin." }, tech: "Next.js", kind: "store" },
   { date: "2026-07", name: "VYVO", what: { es: "Tienda en producción sobre BilBildin.", en: "Store in production on BilBildin." }, tech: "Next.js", kind: "store" },
-  { date: "2026-07", name: "Tuanis3D", what: { es: "Mi taller de impresión 3D: sitio, panel y biblioteca.", en: "My 3D-printing workshop: site, panel and library." }, tech: "Next.js", kind: "product", product: "tuanis3d" },
+  { date: "2026-07", name: "Tuanis3D", what: { es: "Mi taller de impresión 3D: tiendas, catálogo y panel.", en: "My 3D-printing workshop: stores, catalog and panel." }, tech: "Next.js", kind: "product", product: "tuanis3d" },
   { date: "2026-06", name: "El Closet de Wendy", what: { es: "Nueva versión de la tienda.", en: "New version of the store." }, tech: "JavaScript", kind: "client" },
   { date: "2026-06", name: "DataFud", what: { es: "Menú digital con QR y NFC para restaurantes.", en: "QR and NFC digital menu for restaurants." }, tech: "Next.js", kind: "product", product: "datfud" },
   { date: "2026-05", name: "Lotus Beauty CR", what: { es: "Tienda en línea para una clienta.", en: "Online store for a client." }, tech: "JavaScript", kind: "client" },
   { date: "2026-05", name: "AprenDev", what: { es: "App para aprender a programar.", en: "An app to learn programming." }, tech: "JavaScript", kind: "app" },
-  { date: "2026-05", name: "DevLoaders", what: { es: "Descargador de Reels y TikToks.", en: "Reels and TikTok downloader." }, tech: "Next.js", kind: "product", product: "devloaders" },
-  { date: "2026-05", name: "CoinDev", what: { es: "Finanzas personales multimoneda.", en: "Multi-currency personal finance." }, tech: "Next.js", kind: "product", product: "coindev" },
-  { date: "2026-05", name: "BilBildin", what: { es: "Tiendas en línea con panel de ganancia real.", en: "Online stores with a real-profit panel." }, tech: "Next.js", kind: "product", product: "bilbildin" },
-  { date: "2026-04", name: "Seltter", what: { es: "Tarjetas de fidelización en Wallet.", en: "Loyalty cards in Wallet." }, tech: "Next.js", kind: "product", product: "seltter" },
+  { date: "2026-05", name: "DevLoaders", what: { es: "Descargador de Reels y TikToks.", en: "Reels and TikTok downloader." }, tech: "Next.js", kind: "app" },
+  { date: "2026-05", name: "CoinDev", what: { es: "Finanzas personales multimoneda.", en: "Multi-currency personal finance." }, tech: "Next.js", kind: "app" },
+  { date: "2026-05", name: "BilBildin", what: { es: "Todo lo que una tienda en línea necesita, por módulos.", en: "Everything an online store needs, in modules." }, tech: "Next.js", kind: "product", product: "bilbildin" },
+  { date: "2026-04", name: "Seltter", what: { es: "Tarjetas de sellos digitales para negocios.", en: "Digital stamp cards for local businesses." }, tech: "Next.js", kind: "product", product: "seltter" },
   { date: "2026-02", name: "Sitio de una propiedad", what: { es: "Página para vender una finca, para un cliente.", en: "A site to sell a farm, for a client." }, tech: "TypeScript", kind: "client" },
   { date: "2026-02", name: "HabiDev", what: { es: "App nativa de hábitos para iOS.", en: "Native habits app for iOS." }, tech: "Swift", kind: "app" },
   { date: "2026-01", name: "CoreStore", what: { es: "SaaS de tiendas virtuales para emprendedores.", en: "Online-store SaaS for small businesses." }, tech: "TypeScript", kind: "product" },

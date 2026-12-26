@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { AUTOMATED_VIEWS, SOCIAL_ACCOUNTS, SOCIAL_ASOF, compactNumber } from "@/content/social";
+import { AUTOMATED, SOCIAL_ACCOUNTS, SOCIAL_ASOF, compactNumber } from "@/content/social";
 import type { Locale } from "@/lib/i18n/config";
 import { resolveBilingual } from "@/lib/i18n/resolve";
 import { usePrefersReducedMotion } from "@/lib/motion/reduced";
@@ -54,13 +54,13 @@ export function SocialStats({ locale }: { locale: Locale }) {
       href: undefined,
       tone: "#f0b45a",
       title: locale === "es" ? "Canales automáticos" : "Automated channels",
-      value: AUTOMATED_VIEWS.value,
-      unit: locale === "es" ? "vistas" : "views",
-      extra: { value: AUTOMATED_VIEWS.reels, unit: locale === "es" ? "reels publicados solos" : "reels posted on their own" },
+      value: AUTOMATED.reels,
+      unit: locale === "es" ? "reels publicados solos" : "reels posted on their own",
+      extra: { value: AUTOMATED.channels, unit: locale === "es" ? "canales" : "channels" },
     },
   ];
 
-  const [y, m, d] = SOCIAL_ASOF.split("-");
+  const day = (iso: string) => (locale === "es" ? iso.split("-").reverse().join("/") : iso);
   return (
     <div className="mt-7">
       <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
@@ -112,7 +112,7 @@ export function SocialStats({ locale }: { locale: Locale }) {
         })}
       </ul>
       <p className="mt-2 font-mono text-[0.6rem] text-faint">
-        {locale === "es" ? `Cifras reales al ${d}/${m}/${y}` : `Real figures as of ${y}-${m}-${d}`}
+        {locale === "es" ? "Cifras reales" : "Real figures"}: TikTok {day(SOCIAL_ASOF.tiktok)} · Instagram {day(SOCIAL_ASOF.instagram)}
       </p>
     </div>
   );

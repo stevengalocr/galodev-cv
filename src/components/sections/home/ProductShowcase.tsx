@@ -15,7 +15,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BrowserFrame, PhoneFrame, hostOf } from "@/components/ui/DeviceFrame";
 
 /**
- * The six products as a deck, on every device: each card pins under the nav and
+ * The four products as a deck, on every device: each card pins under the nav and
  * the next one slides over it, while the ones underneath settle back. The card
  * is laid out to fit one screen at each size (compact on phones); `.stack-card`
  * in globals.css only pins where that is true, so on very short viewports it
@@ -147,7 +147,7 @@ function ProductCard({
 
         <div className="relative grid md:grid-cols-2 md:items-center">
           {/* copy */}
-          <div className={`p-5 pb-0 sm:p-10 sm:pb-0 md:p-8 lg:p-12 ${flip ? "md:order-2" : ""}`}>
+          <div className={`min-w-0 p-5 pb-0 sm:p-10 sm:pb-0 md:p-8 lg:p-12 ${flip ? "md:order-2" : ""}`}>
             {/* index + status: its own row from tablet up; on phones the index sits by the name */}
             <div className="hidden items-center justify-between gap-4 sm:flex">
               {count}

@@ -90,13 +90,13 @@ const es: Dict = {
     skillsLead:
       "Un recorrido por mi experiencia — y las habilidades que fui adquiriendo en el camino, de proyectos independientes a producción.",
     workEyebrow: "El sistema GaloDev",
-    workTitle: "Seis productos reales, en producción",
+    workTitle: "Cuatro productos reales, en producción",
     workLead:
       "Los diseñé, construí y publiqué yo. Visita cada sitio o entra al caso para ver la arquitectura y los retos de ingeniería.",
     logEyebrow: "Bitácora",
     logTitle: "Todo lo que he construido",
     logLead:
-      "Del primer HTML a seis productos en producción, más los bots y automatizaciones que los mueven.",
+      "Del primer HTML a cuatro productos en producción, más los bots y automatizaciones que los mueven.",
     logMore: "Ver los {n} proyectos",
     logLess: "Ver menos",
     logPrivateTitle: "+3 años de trabajo empresarial que no se ve aquí",
@@ -160,13 +160,13 @@ const en: Dict = {
     skillsLead:
       "A walk through my experience — and the skills I picked up along the way, from independent projects to production.",
     workEyebrow: "The GaloDev system",
-    workTitle: "Six real products, in production",
+    workTitle: "Four real products, in production",
     workLead:
       "I designed, built and shipped each one. Visit any site or open the case study to see the architecture and the engineering challenges.",
     logEyebrow: "Build log",
     logTitle: "Everything I have built",
     logLead:
-      "From the first HTML to six products in production, plus the bots and automations that run them.",
+      "From the first HTML to four products in production, plus the bots and automations that run them.",
     logMore: "See all {n} projects",
     logLess: "Show less",
     logPrivateTitle: "3+ years of enterprise work you cannot see here",

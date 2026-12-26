@@ -3,10 +3,10 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { PROJECTS, PROJECT_SLUGS, getProject, getNextProject } from "./index";
 
-const KNOWN = ["datfud", "seltter", "bilbildin", "tuanis3d", "coindev", "devloaders"];
+const KNOWN = ["datfud", "seltter", "bilbildin", "tuanis3d"];
 
 describe("project content", () => {
-  test("exposes the six known projects", () => {
+  test("exposes the four known projects", () => {
     expect([...PROJECT_SLUGS].sort()).toEqual([...KNOWN].sort());
   });
 
@@ -42,6 +42,6 @@ describe("project content", () => {
   });
 
   test("getNextProject wraps around", () => {
-    expect(getNextProject("devloaders").slug).toBe(PROJECTS[0].slug);
+    expect(getNextProject("tuanis3d").slug).toBe(PROJECTS[0].slug);
   });
 });

@@ -11,7 +11,7 @@ export const CONTACT = {
   instagramFollowers: "+6k",
   tiktok: "https://www.tiktok.com/@galodev",
   tiktokHandle: "@galodev",
-  tiktokFollowers: "+36k",
+  tiktokFollowers: "+35k",
   cv: "/cv.pdf", // ASSET: add public/cv.pdf
   /** GaloDev's WhatsApp Business (the same line every project uses). */
   whatsapp: "50672874779",

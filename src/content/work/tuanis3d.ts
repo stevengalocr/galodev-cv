@@ -16,12 +16,12 @@ export const tuanis3d: Project = {
     en: "Pure idea. Made real.",
   },
   summary: {
-    es: "Mi taller de impresión 3D en Costa Rica: catálogo, cotización sin cuenta y un panel que calcula el costo real de cada pieza. Suma Mundo 3D, una biblioteca de guías y herramientas.",
-    en: "My 3D-printing workshop in Costa Rica: catalog, no-account quotes and a panel that computes the real cost of every piece. Plus Mundo 3D, a library of guides and tools.",
+    es: "Mi taller de impresión 3D en Costa Rica: cinco tiendas propias, cotización sin cuenta y un panel que calcula el costo real de cada pieza. Suma Mundo 3D, una biblioteca de guías y herramientas.",
+    en: "My 3D-printing workshop in Costa Rica: five stores of its own, no-account quotes and a panel that computes the real cost of every piece. Plus Mundo 3D, a library of guides and tools.",
   },
   highlights: [
     { es: "Calculadora de costo real por pieza", en: "Real per-piece cost calculator" },
-    { es: "Seguridad en RLS, sin backend propio", en: "Security in RLS, no custom backend" },
+    { es: "Cinco tiendas y un solo catálogo", en: "Five stores, one catalog" },
     { es: "Generador de QR 3D (SVG, PNG, STL)", en: "3D QR generator (SVG, PNG, STL)" },
   ],
   problem: {
@@ -30,8 +30,8 @@ export const tuanis3d: Project = {
   },
   solution: [
     {
-      es: "Sitio público: catálogo, regalos por temporada, ideas y una solicitud de cotización en pasos, sin crear cuenta, que devuelve un código de seguimiento.",
-      en: "Public site: catalog, seasonal gifts, ideas and a step-by-step quote request with no account, returning a tracking code.",
+      es: "Cinco tiendas: Escolar, Garaje, NFC para negocios, Lámparas y Clickers. El cliente ve la pieza, la personaliza con su nombre o color y la pide sin crear cuenta.",
+      en: "Five stores: School, Garage, NFC for businesses, Lamps and Clickers. Customers see the piece, personalize it with their name or colour and order with no account.",
     },
     {
       es: "Panel privado: solicitudes, calculadora de precios, catálogo, ventas, gastos, inventario de filamento y métricas del embudo.",
@@ -89,7 +89,7 @@ export const tuanis3d: Project = {
     },
   ],
   metrics: [
-    { label: { es: "Superficies en una app", en: "Surfaces in one app" }, value: "3" },
+    { label: { es: "Tiendas propias", en: "Own stores" }, value: "5" },
     { label: { es: "Suites de prueba", en: "Test suites" }, value: "17" },
     { label: { es: "Revalidación del catálogo", en: "Catalog revalidation" }, value: "60 s" },
   ],
@@ -99,7 +99,7 @@ export const tuanis3d: Project = {
   ],
   screenshots: [
     { src: "/work/tuanis3d/desktop.webp", device: "desktop", alt: { es: "Portada de Tuanis3D", en: "Tuanis3D landing page" } },
-    { src: "/work/tuanis3d/detail.webp", device: "desktop", alt: { es: "Ideas que se pueden imprimir", en: "Ideas that can be printed" } },
+    { src: "/work/tuanis3d/detail.webp", device: "desktop", alt: { es: "Las tiendas Garaje y NFC para negocios", en: "The Garage and NFC for businesses stores" } },
     { src: "/work/tuanis3d/mobile.webp", device: "mobile", alt: { es: "Tuanis3D en el teléfono", en: "Tuanis3D on a phone" } },
   ],
 };

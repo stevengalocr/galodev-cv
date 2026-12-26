@@ -43,11 +43,11 @@ export const HOME_SEO: Bilingual<{ title: string; description: string }> = {
   es: {
     title: "Steven Galo · Ingeniero full-stack | GaloDev",
     description:
-      "Diseño y construyo productos SaaS de extremo a extremo: arquitectura, frontend, backend, base de datos y seguridad. Seis productos reales en producción.",
+      "Diseño y construyo productos SaaS de extremo a extremo: arquitectura, frontend, backend, base de datos y seguridad. Cuatro productos reales en producción.",
   },
   en: {
     title: "Steven Galo · Full-stack engineer | GaloDev",
     description:
-      "I design and build SaaS products end to end: architecture, frontend, backend, database and security. Six real products in production.",
+      "I design and build SaaS products end to end: architecture, frontend, backend, database and security. Four real products in production.",
   },
 };

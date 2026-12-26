@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AUTOMATED_VIEWS, SERIES_VIEWS, VIRAL_REELS, compactNumber } from "./social";
+import { TIKTOK, TOP_TIKTOKS, VIRAL_REELS, compactNumber } from "./social";
 
 describe("compactNumber", () => {
   it("groups small numbers per locale", () => {
@@ -10,6 +10,8 @@ describe("compactNumber", () => {
     expect(compactNumber(35800, "es")).toBe("35,8 mil");
     expect(compactNumber(491600, "es")).toBe("491,6 mil");
     expect(compactNumber(35800, "en")).toBe("35.8k");
+    expect(compactNumber(5223062, "es")).toBe("5,2 M");
+    expect(compactNumber(5223062, "en")).toBe("5.2M");
     expect(compactNumber(52000, "es")).toBe("52 mil");
   });
 });
@@ -20,13 +22,12 @@ describe("social data", () => {
     expect([...views].sort((a, b) => b - a)).toEqual(views);
     expect(new Set(VIRAL_REELS.map((r) => r.slug)).size).toBe(VIRAL_REELS.length);
   });
-  it("sums the series on the wall", () => {
-    expect(SERIES_VIEWS).toBe(693892);
+  it("lists the top TikToks most-watched first, inside the account total", () => {
+    const views = TOP_TIKTOKS.map((v) => v.views);
+    expect([...views].sort((a, b) => b - a)).toEqual(views);
+    expect(views.reduce((a, b) => a + b, 0)).toBeLessThan(TIKTOK.views);
   });
   it("has enough different reels for seven columns of five", () => {
     expect(new Set(VIRAL_REELS.map((r) => r.url)).size).toBe(35);
-  });
-  it("sums the automated channels", () => {
-    expect(AUTOMATED_VIEWS.value).toBe(51997);
   });
 });

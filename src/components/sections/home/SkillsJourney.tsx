@@ -11,7 +11,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LateBackdrop } from "@/components/motion/Decorative";
 import { ViralWall } from "@/components/motion/ViralWall";
-import { SERIES_VIEWS, SOCIAL_ACCOUNTS, VIRAL_REELS, compactNumber } from "@/content/social";
+import { TIKTOK, TOP_TIKTOKS, compactNumber } from "@/content/social";
 
 /** A floating background skill word: position (%), visual weight, tint. */
 interface FloatingSkill {
@@ -67,7 +67,7 @@ const MILESTONES: Milestone[] = [
       { label: "React", x: 78, y: 16, size: "lg", accent: true },
       { label: "E-commerce", x: 6, y: 26, size: "md" },
       { label: "JavaScript", x: 64, y: 68, size: "sm" },
-      { label: "TikTok +36k", x: 14, y: 74, size: "md" },
+      { label: "TikTok +35k", x: 14, y: 74, size: "md" },
     ],
   },
   {
@@ -107,8 +107,8 @@ const MILESTONES: Milestone[] = [
     year: "Hoy",
     org: "GaloDev",
     note: {
-      es: "Seis productos propios en producción.",
-      en: "Six products of my own, in production.",
+      es: "Cuatro productos propios en producción.",
+      en: "Four products of my own, in production.",
     },
     tone: "#f0b45a",
     skills: [
@@ -173,19 +173,24 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
           <ul className="mt-5 flex flex-wrap gap-1.5 font-mono text-[0.66rem] sm:mt-6 sm:gap-2 sm:text-xs">
             <li className="flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0c14]/85 px-2.5 py-1 text-text sm:px-3 sm:py-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d6d] shadow-[0_0_10px_#ff4d6d] motion-safe:animate-pulse" />
-              {compactNumber(SERIES_VIEWS, locale)} {locale === "es" ? "vistas" : "views"}
+              {compactNumber(TIKTOK.views, locale)} {locale === "es" ? "vistas en TikTok" : "views on TikTok"}
               <span className="hidden text-muted sm:inline">
-                {locale === "es" ? `en ${VIRAL_REELS.length} videos` : `over ${VIRAL_REELS.length} videos`}
+                {locale === "es" ? `en ${TIKTOK.videos} videos` : `over ${TIKTOK.videos} videos`}
               </span>
             </li>
-            {SOCIAL_ACCOUNTS.map((a) => (
-              <li
-                key={a.handle}
-                className="rounded-full border border-white/10 bg-[#0b0c14]/85 px-2.5 py-1 text-muted sm:px-3 sm:py-1.5"
-              >
-                <span className="text-text">{compactNumber(a.value, locale)}</span>{" "}
-                <span className="hidden sm:inline">{resolveBilingual(a.unit, locale)} · </span>
-                {a.platform}
+            {TOP_TIKTOKS.map((v) => (
+              <li key={v.url}>
+                <a
+                  href={v.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${resolveBilingual(v.title, locale)}: ${compactNumber(v.views, locale)} ${locale === "es" ? "vistas en TikTok" : "views on TikTok"}`}
+                  className="flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0b0c14]/85 px-2.5 py-1 text-muted transition-colors duration-200 hover:border-white/30 hover:text-text sm:px-3 sm:py-1.5"
+                >
+                  <svg viewBox="0 0 8 10" className="h-2 w-2 text-[#25f4ee]" aria-hidden><path d="M1 1l6 4-6 4z" fill="currentColor" /></svg>
+                  <span className="text-text">{compactNumber(v.views, locale)}</span>
+                  <span className="hidden sm:inline">{resolveBilingual(v.title, locale)}</span>
+                </a>
               </li>
             ))}
           </ul>
