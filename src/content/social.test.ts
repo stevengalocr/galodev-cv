@@ -18,7 +18,7 @@ describe("compactNumber", () => {
 
 describe("social data", () => {
   it("lists reels most-watched first, each with a clip", () => {
-    const views = VIRAL_REELS.map((r) => r.views);
+    const views = VIRAL_REELS.map((r) => r.views ?? 0);
     expect([...views].sort((a, b) => b - a)).toEqual(views);
     expect(new Set(VIRAL_REELS.map((r) => r.slug)).size).toBe(VIRAL_REELS.length);
   });

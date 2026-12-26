@@ -60,52 +60,53 @@ export const AUTOMATED = { reels: 75, channels: 3 };
 
 export interface ViralReel {
   slug: string; // /reels/<slug>.mp4 + .jpg
-  /** Instagram views: they only sort the wall, the page shows TikTok's. */
-  views: number;
+  /** TikTok views. Missing when the clip was only posted on Instagram. */
+  views?: number;
   url: string;
 }
 
 /**
  * "Página que todo programador debería de conocer": the series that built the
  * community, filmed by me. Every clip is cut to the seconds the title is on
- * screen. Instagram API views, cut of 18 Dec 2026, most watched first.
+ * screen. Views are the ones TikTok @galodev shows for that same video (25 Dec
+ * 2026), matched by posting time or by its cover. Most watched first.
  */
 export const VIRAL_REELS: ViralReel[] = [
-  { slug: "pagina-1", views: 238938, url: "https://www.instagram.com/reel/C91LCVDgVzT/" },
-  { slug: "pagina-2", views: 113288, url: "https://www.instagram.com/reel/DASGFtLg7Ka/" },
-  { slug: "pagina-3", views: 48534, url: "https://www.instagram.com/reel/C9lksNOgKZK/" },
-  { slug: "pagina-4", views: 41454, url: "https://www.instagram.com/reel/DFRXOb1tctF/" },
-  { slug: "pagina-5", views: 22271, url: "https://www.instagram.com/reel/DAkHYp-AVy2/" },
-  { slug: "pagina-6", views: 21127, url: "https://www.instagram.com/reel/C9Gp8H2squT/" },
-  { slug: "pagina-7", views: 17875, url: "https://www.instagram.com/reel/C-HEWp7gjzQ/" },
-  { slug: "pagina-8", views: 17553, url: "https://www.instagram.com/reel/DCk6KOkARSd/" },
-  { slug: "pagina-9", views: 15759, url: "https://www.instagram.com/reel/C9L8oy0gzJ3/" },
-  { slug: "pagina-10", views: 12914, url: "https://www.instagram.com/reel/DDRC6YkgzuU/" },
-  { slug: "pagina-11", views: 10989, url: "https://www.instagram.com/reel/C9TduvrAV5l/" },
-  { slug: "pagina-12", views: 9454, url: "https://www.instagram.com/reel/C9qtnU1A3YN/" },
-  { slug: "pagina-13", views: 9301, url: "https://www.instagram.com/reel/DAmt8C5gdk0/" },
-  { slug: "pagina-14", views: 9037, url: "https://www.instagram.com/reel/DDScRiMRv67/" },
-  { slug: "pagina-15", views: 8435, url: "https://www.instagram.com/reel/C9ta-3WA1TG/" },
-  { slug: "pagina-16", views: 8341, url: "https://www.instagram.com/reel/DCQRQGTNAGZ/" },
-  { slug: "pagina-17", views: 8216, url: "https://www.instagram.com/reel/DFeH2McgJGp/" },
-  { slug: "pagina-18", views: 7996, url: "https://www.instagram.com/reel/DCvVpfyAF6U/" },
-  { slug: "pagina-19", views: 6894, url: "https://www.instagram.com/reel/C-RUT92g_KE/" },
-  { slug: "pagina-20", views: 6780, url: "https://www.instagram.com/reel/DDGTBR8gl1v/" },
-  { slug: "pagina-21", views: 6203, url: "https://www.instagram.com/reel/DDN4UZUAGUc/" },
-  { slug: "pagina-22", views: 4829, url: "https://www.instagram.com/reel/DC8BIZZArPL/" },
-  { slug: "pagina-23", views: 4715, url: "https://www.instagram.com/reel/DFJugJvt1r_/" },
-  { slug: "pagina-24", views: 4312, url: "https://www.instagram.com/reel/DCsmIUgArWg/" },
-  { slug: "pagina-25", views: 4199, url: "https://www.instagram.com/reel/DDBZHZMgwh4/" },
-  { slug: "pagina-26", views: 4065, url: "https://www.instagram.com/reel/C9jBfOTgIyE/" },
-  { slug: "pagina-27", views: 4010, url: "https://www.instagram.com/reel/C9IC0u3x0H6/" },
-  { slug: "pagina-28", views: 3964, url: "https://www.instagram.com/reel/C-B736BgLMm/" },
-  { slug: "pagina-29", views: 3621, url: "https://www.instagram.com/reel/DC5dN93grRW/" },
-  { slug: "pagina-30", views: 3582, url: "https://www.instagram.com/reel/DC_AK7SAn7H/" },
-  { slug: "pagina-31", views: 3212, url: "https://www.instagram.com/reel/DCx0jxxA2Ro/" },
-  { slug: "pagina-32", views: 3132, url: "https://www.instagram.com/reel/DDavqrwAASV/" },
-  { slug: "pagina-33", views: 3088, url: "https://www.instagram.com/reel/DC28GWrAxxm/" },
-  { slug: "pagina-34", views: 3036, url: "https://www.instagram.com/reel/C93mKcgAQoJ/" },
-  { slug: "pagina-35", views: 2768, url: "https://www.instagram.com/reel/DDgDvZZgZ83/" },
+  { slug: "pagina-1", views: 203900, url: "https://www.tiktok.com/@galodev/video/7383535673766071557" },
+  { slug: "pagina-8", views: 183600, url: "https://www.tiktok.com/@galodev/video/7439183258358713655" },
+  { slug: "pagina-3", views: 40800, url: "https://www.tiktok.com/@galodev/video/7389090522805161221" },
+  { slug: "pagina-2", views: 35100, url: "https://www.tiktok.com/@galodev/video/7418026623603182854" },
+  { slug: "pagina-27", views: 18400, url: "https://www.tiktok.com/@galodev/video/7372014597252943109" },
+  { slug: "pagina-14", views: 17700, url: "https://www.tiktok.com/@galodev/video/7445746095013039366" },
+  { slug: "pagina-9", views: 17100, url: "https://www.tiktok.com/@galodev/video/7368673125694885126" },
+  { slug: "pagina-26", views: 16900, url: "https://www.tiktok.com/@galodev/video/7382772912148761861" },
+  { slug: "pagina-17", views: 15500, url: "https://www.tiktok.com/@galodev/video/7465875476960103686" },
+  { slug: "pagina-6", views: 15100, url: "https://www.tiktok.com/@galodev/video/7366821346908704005" },
+  { slug: "pagina-12", views: 14700, url: "https://www.tiktok.com/@galodev/video/7388358415577402630" },
+  { slug: "pagina-21", views: 14100, url: "https://www.tiktok.com/@galodev/video/7445089484191976759" },
+  { slug: "pagina-4", views: 13700, url: "https://www.tiktok.com/@galodev/video/7464036135506038021" },
+  { slug: "pagina-15", views: 10000, url: "https://www.tiktok.com/@galodev/video/7388663213992267013" },
+  { slug: "pagina-24", views: 5850, url: "https://www.tiktok.com/@galodev/video/7440292456618396984" },
+  { slug: "pagina-18", views: 5765, url: "https://www.tiktok.com/@galodev/video/7440687457491815735" },
+  { slug: "pagina-5", views: 5644, url: "https://www.tiktok.com/@galodev/video/7420622987226926341" },
+  { slug: "pagina-33", views: 5136, url: "https://www.tiktok.com/@galodev/video/7441782978918845752" },
+  { slug: "pagina-10", views: 5103, url: "https://www.tiktok.com/@galodev/video/7445475752436452613" },
+  { slug: "pagina-7", views: 5071, url: "https://www.tiktok.com/@galodev/video/7397987587077442822" },
+  { slug: "pagina-29", views: 5032, url: "https://www.tiktok.com/@galodev/video/7442145963831070008" },
+  { slug: "pagina-34", views: 4928, url: "https://www.tiktok.com/@galodev/video/7333405554095738118" },
+  { slug: "pagina-22", views: 4324, url: "https://www.tiktok.com/@galodev/video/7442515242187246903" },
+  { slug: "pagina-20", views: 3714, url: "https://www.tiktok.com/@galodev/video/7443996633513184567" },
+  { slug: "pagina-16", views: 3708, url: "https://www.tiktok.com/@galodev/video/7436209057498811703" },
+  { slug: "pagina-19", views: 3243, url: "https://www.tiktok.com/@galodev/video/7399461246682156294" },
+  { slug: "pagina-13", views: 3012, url: "https://www.tiktok.com/@galodev/video/7420996762241961222" },
+  { slug: "pagina-35", views: 2625, url: "https://www.tiktok.com/@galodev/video/7447708156362329349" },
+  { slug: "pagina-28", views: 2439, url: "https://www.tiktok.com/@galodev/video/7397250648556735750" },
+  { slug: "pagina-31", views: 2325, url: "https://www.tiktok.com/@galodev/video/7441045107047976248" },
+  { slug: "pagina-25", views: 2295, url: "https://www.tiktok.com/@galodev/video/7443289600749079864" },
+  { slug: "pagina-32", views: 2238, url: "https://www.tiktok.com/@galodev/video/7446943429017373958" },
+  { slug: "pagina-30", views: 1567, url: "https://www.tiktok.com/@galodev/video/7442945091045559608" },
+  { slug: "pagina-23", views: 773, url: "https://www.tiktok.com/@galodev/video/7462937349920492805" },
+  { slug: "pagina-11", url: "https://www.instagram.com/reel/C9TduvrAV5l/" },
 ];
 
 /** "35,8 mil" / "35.8k" — compact, locale-aware. */
