@@ -7,6 +7,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: "GaloDev",
+  // Name under the icon when the site is saved to the home screen.
+  appleWebApp: { title: "GaloDev", statusBarStyle: "black" },
   title: "Steven Galo | GaloDev",
 };
 

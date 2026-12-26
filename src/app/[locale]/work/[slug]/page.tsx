@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { locales, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { pageMetadata } from "@/lib/seo";
+import { PROJECT_SEO, pageMetadata } from "@/lib/seo";
 import { resolveBilingual } from "@/lib/i18n/resolve";
 import { PROJECTS, getProject } from "@/content/work";
 import { CaseStudy } from "@/components/sections/work/CaseStudy";
@@ -25,7 +25,7 @@ export async function generateMetadata({
     locale,
     path: `/work/${slug}`,
     title: `${project.name} · ${resolveBilingual(project.kind, locale)} | GaloDev`,
-    description: resolveBilingual(project.tagline, locale),
+    description: PROJECT_SEO[project.slug][locale],
     image: `/og/${project.slug}.jpg`,
   });
 }

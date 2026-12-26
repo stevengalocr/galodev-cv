@@ -31,6 +31,8 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The published build, compared by the "new version" notice (ActualizarApp).
+  env: { NEXT_PUBLIC_VERSION: (process.env.VERCEL_GIT_COMMIT_SHA ?? "local").slice(0, 8) },
   images: {
     formats: ["image/avif", "image/webp"],
   },

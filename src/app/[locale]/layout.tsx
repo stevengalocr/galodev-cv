@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { locales, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { fontVariables } from "@/lib/fonts";
-import { HOME_SEO, pageMetadata } from "@/lib/seo";
+import { HOME_SEO, pageMetadata, siteJsonLd } from "@/lib/seo";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { AuroraBackground } from "@/components/motion/AuroraBackground";
 import { CursorGlow } from "@/components/motion/CursorGlow";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import ActualizarApp from "@/components/ActualizarApp";
 import { Nav } from "@/components/chrome/Nav";
 import { Footer } from "@/components/chrome/Footer";
 
@@ -38,6 +39,10 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={fontVariables}>
       <body className="bg-bg font-sans text-text antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000", locale)) }}
+        />
         <SmoothScroll>
           <AuroraBackground />
           <CursorGlow />
@@ -48,6 +53,7 @@ export default async function LocaleLayout({
           </main>
           <Footer locale={locale} dict={dict} />
         </SmoothScroll>
+        <ActualizarApp />
       </body>
     </html>
   );
