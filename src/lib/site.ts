@@ -23,11 +23,12 @@ export const PERSON = {
   hasPortrait: true,
 };
 
-/** wa.me link with a friendly first message already written. */
-export function whatsappLink(locale: "es" | "en"): string {
+/** wa.me link with a first message already written: a friendly default, or the one given. */
+export function whatsappLink(locale: "es" | "en", message?: string): string {
   const text =
-    locale === "es"
+    message ??
+    (locale === "es"
       ? "Hola Steven, vi tu portafolio y me gustaría hablar de un proyecto."
-      : "Hi Steven, I saw your portfolio and would like to talk about a project.";
+      : "Hi Steven, I saw your portfolio and would like to talk about a project.");
   return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
 }

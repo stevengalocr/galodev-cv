@@ -12,7 +12,6 @@ export interface Dict {
     nextProject: string;
     backHome: string;
     sendMessage: string;
-    sending: string;
   };
   home: {
     role: string;
@@ -56,10 +55,8 @@ export interface Dict {
     title: string;
     lead: string;
     name: string;
-    email: string;
     message: string;
     success: string;
-    error: string;
     or: string;
   };
   footer: { rights: string };
@@ -76,8 +73,7 @@ const es: Dict = {
     downloadCv: "Descargar CV",
     nextProject: "Siguiente proyecto",
     backHome: "Volver al inicio",
-    sendMessage: "Enviar mensaje",
-    sending: "Enviando…",
+    sendMessage: "Enviar por WhatsApp",
   },
   home: {
     role: "Ingeniero full-stack",
@@ -126,10 +122,8 @@ const es: Dict = {
     title: "Contacto",
     lead: "Cuéntame en qué estás pensando. Respondo rápido.",
     name: "Nombre",
-    email: "Correo",
     message: "Mensaje",
-    success: "¡Mensaje enviado! Te respondo pronto.",
-    error: "Algo falló. Escríbeme directo por correo.",
+    success: "Se abrió WhatsApp con tu mensaje listo: solo falta enviarlo.",
     or: "o escríbeme directo",
   },
   footer: { rights: "Todos los derechos reservados." },
@@ -146,8 +140,7 @@ const en: Dict = {
     downloadCv: "Download CV",
     nextProject: "Next project",
     backHome: "Back home",
-    sendMessage: "Send message",
-    sending: "Sending…",
+    sendMessage: "Send on WhatsApp",
   },
   home: {
     role: "Full-stack engineer",
@@ -196,10 +189,8 @@ const en: Dict = {
     title: "Contact",
     lead: "Tell me what you have in mind. I reply fast.",
     name: "Name",
-    email: "Email",
     message: "Message",
-    success: "Message sent! I'll get back to you soon.",
-    error: "Something failed. Email me directly.",
+    success: "WhatsApp opened with your message ready: just hit send.",
     or: "or reach me directly",
   },
   footer: { rights: "All rights reserved." },

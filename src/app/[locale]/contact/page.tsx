@@ -50,7 +50,7 @@ export default async function ContactPage({
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
           <Reveal delay={0.1}>
-            <ContactForm dict={dict} />
+            <ContactForm dict={dict} locale={locale} />
           </Reveal>
 
           <Reveal delay={0.15}>
@@ -88,9 +88,6 @@ export default async function ContactPage({
                   {locale === "es" ? "Mi red principal" : "My main account"}
                 </span>
               </a>
-              <p className="font-mono text-xs text-faint">
-                ASSET: configura RESEND_API_KEY para que el formulario envíe.
-              </p>
             </div>
           </Reveal>
         </div>
