@@ -34,13 +34,13 @@ const BIO: Record<Locale, string[]> = {
     "Soy Steven, ingeniero en sistemas. Llevo aproximadamente cuatro años construyendo software: empecé como freelancer desde la universidad — páginas web, tiendas e-commerce y documentación para clientes — y, ya graduado, sumo más de tres años en desarrollo enterprise que llega a producción.",
     "En el día a día me muevo en stack enterprise — Angular, Go, C# y .NET sobre SQL Server, con Azure, Docker y Scrum — creando e integrando APIs REST y sistemas que operan en ambientes reales. En paralelo, bajo mi marca GaloDev, diseño y envío SaaS completos con Next.js y Supabase: cuatro productos en producción.",
     "Me muevo cómodo entre el negocio y el código: valido requerimientos, gestiono riesgos y me aseguro de que lo que se entrega funcione. Actualmente curso la Licenciatura en Ingeniería en Sistemas con énfasis en Calidad del Software.",
-    "También comparto lo que aprendo. Empecé en TikTok en 2022, desde la universidad: ahí aprendí a crear contenido y de ahí llegaron mis primeros clientes freelance. A inicios de 2025 lo dejé, con el trabajo ya ocupando mis días, y después lo retomé en Instagram (@galodevcr), que hoy es mi red principal.",
+    "También comparto lo que aprendo. Empecé en TikTok en 2022, desde la universidad: ahí aprendí a crear contenido y de ahí llegaron mis primeros clientes freelance. A inicios de 2025 lo dejé, con el trabajo ya ocupando mis días, y después lo retomé en Instagram (@galodevcr), donde publico hoy.",
   ],
   en: [
     "I'm Steven, a systems engineer. I've been building software for about four years: I started freelancing while at university — websites, e-commerce stores and documentation for clients — and since graduating I've added more than three years of enterprise development that ships to production.",
     "Day to day I work in an enterprise stack — Angular, Go, C# and .NET over SQL Server, with Azure, Docker and Scrum — building and integrating REST APIs and systems that run in real production environments. In parallel, under my GaloDev brand, I design and ship complete SaaS products with Next.js and Supabase: four products in production.",
     "I'm comfortable between the business and the code: I validate requirements, manage risk and make sure what ships actually works. I'm currently pursuing a Licentiate in Computer Systems Engineering with a focus on Software Quality.",
-    "I also share what I learn. I started on TikTok in 2022, while at university: that's where I learned to create content and where my first freelance clients came from. I stopped in early 2025, with work already filling my days, and later picked it up again on Instagram (@galodevcr), my main account today.",
+    "I also share what I learn. I started on TikTok in 2022, while at university: that's where I learned to create content and where my first freelance clients came from. I stopped in early 2025, with work already filling my days, and later picked it up again on Instagram (@galodevcr), where I post today.",
   ],
 };
 
@@ -211,8 +211,6 @@ export default async function AboutPage({
               >
                 <Instagram className="h-3.5 w-3.5 text-accent" />
                 {CONTACT.instagramHandle}
-                <span className="text-faint">·</span>
-                <span className="text-accent">{locale === "es" ? "mi red principal" : "my main account"}</span>
               </a>
               <a
                 href={CONTACT.tiktok}
@@ -223,7 +221,7 @@ export default async function AboutPage({
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
                 TikTok
                 <span className="text-faint">·</span>
-                <span className="text-muted">{locale === "es" ? "donde empecé" : "where I started"}</span>
+                <span className="text-muted">2022 – 2025</span>
               </a>
             </div>
           </div>

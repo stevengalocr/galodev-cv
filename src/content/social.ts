@@ -1,5 +1,3 @@
-import type { Bilingual } from "@/lib/i18n/config";
-
 /**
  * The accounts, shown as links only: Steven does not want audience totals on
  * the page (25 Dec 2026). The one figure that stays is each clip's own TikTok
@@ -10,8 +8,8 @@ export interface SocialAccount {
   handle: string;
   url: string;
   tone: string;
-  /** What each account is today: Instagram is the active one, TikTok was the first stage. */
-  role: Bilingual;
+  /** Only for an account that is no longer active: the years it was. */
+  years?: string;
 }
 
 export const SOCIAL_ACCOUNTS: SocialAccount[] = [
@@ -20,14 +18,13 @@ export const SOCIAL_ACCOUNTS: SocialAccount[] = [
     handle: "@galodevcr",
     url: "https://instagram.com/galodevcr",
     tone: "#ff5d8f",
-    role: { es: "Mi red principal", en: "My main account" },
   },
   {
     platform: "TikTok",
     handle: "@galodev",
     url: "https://www.tiktok.com/@galodev",
     tone: "#25f4ee",
-    role: { es: "Donde empecé · 2022 – 2025", en: "Where I started · 2022 – 2025" },
+    years: "2022 – 2025",
   },
 ];
 

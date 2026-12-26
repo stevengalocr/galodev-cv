@@ -180,7 +180,8 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
                   className="flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0c14]/85 px-3.5 py-2 text-muted transition-colors duration-200 hover:border-white/30 hover:text-text"
                 >
                   <span className="h-1.5 w-1.5 rounded-full" style={{ background: a.tone, boxShadow: `0 0 10px ${a.tone}` }} />
-                  <span className="text-text">{a.platform}</span> {resolveBilingual(a.role, locale)}
+                  <span className="text-text">{a.platform}</span>
+                  {a.years}
                 </a>
               </li>
             ))}

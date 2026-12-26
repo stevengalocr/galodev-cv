@@ -84,9 +84,6 @@ export default async function ContactPage({
                     {CONTACT.instagramHandle}
                   </span>
                 </span>
-                <span className="font-mono text-xs text-accent">
-                  {locale === "es" ? "Mi red principal" : "My main account"}
-                </span>
               </a>
             </div>
           </Reveal>
