@@ -1,62 +1,19 @@
-import type { Bilingual } from "@/lib/i18n/config";
-
 /**
- * Real audience numbers. Nothing here is estimated:
- * - TikTok @galodev: public profile, read video by video on 25 Dec 2026
- *   (284 videos; views added from the figure TikTok shows on each one).
- * - Instagram @galodevcr: followers from the Instagram API (cut of 17 Dec 2026).
- * Views always come from TikTok: that is where the videos went viral.
- * Update the numbers and the dates together.
+ * The accounts, shown as links only: Steven does not want audience totals on
+ * the page (25 Dec 2026). The one figure that stays is each clip's own TikTok
+ * views on the wall.
  */
-export const SOCIAL_ASOF = { tiktok: "2026-12-25", instagram: "2026-12-17" };
-
-export const TIKTOK = { views: 5223062, videos: 284, followers: 35600, likes: 492300 };
-
-export interface TopVideo {
-  title: Bilingual;
-  views: number;
-  url: string;
-}
-
-/** The most watched TikToks of the account, most watched first. */
-export const TOP_TIKTOKS: TopVideo[] = [
-  { title: { es: "Páginas para programador", en: "Sites for programmers" }, views: 802200, url: "https://www.tiktok.com/@galodev/video/7215039108052225285" },
-  { title: { es: "Páginas de IA", en: "AI sites" }, views: 626500, url: "https://www.tiktok.com/@galodev/video/7250287740745534725" },
-  { title: { es: "Página de práctica", en: "Practice site" }, views: 392000, url: "https://www.tiktok.com/@galodev/video/7174242297066966278" },
-  { title: { es: "Comandos de programación", en: "Programming shortcuts" }, views: 341900, url: "https://www.tiktok.com/@galodev/video/7160090744940662022" },
-];
-
 export interface SocialAccount {
   platform: "TikTok" | "Instagram";
   handle: string;
   url: string;
-  /** The headline number and what it counts. */
-  value: number;
-  unit: Bilingual;
-  /** Optional second line, e.g. likes. */
-  extra?: { value: number; unit: Bilingual };
+  tone: string;
 }
 
 export const SOCIAL_ACCOUNTS: SocialAccount[] = [
-  {
-    platform: "TikTok",
-    handle: "@galodev",
-    url: "https://www.tiktok.com/@galodev",
-    value: TIKTOK.views,
-    unit: { es: "vistas", en: "views" },
-    extra: { value: TIKTOK.followers, unit: { es: "seguidores", en: "followers" } },
-  },
-  {
-    platform: "Instagram",
-    handle: "@galodevcr",
-    url: "https://instagram.com/galodevcr",
-    value: 6639,
-    unit: { es: "seguidores", en: "followers" },
-  },
+  { platform: "TikTok", handle: "@galodev", url: "https://www.tiktok.com/@galodev", tone: "#25f4ee" },
+  { platform: "Instagram", handle: "@galodevcr", url: "https://instagram.com/galodevcr", tone: "#ff5d8f" },
 ];
-
-/** The automated channels I built and run with my own content pipeline (last 25 reels of each). */
-export const AUTOMATED = { reels: 75, channels: 3 };
 
 export interface ViralReel {
   slug: string; // /reels/<slug>.mp4 + .jpg

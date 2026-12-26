@@ -11,7 +11,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LateBackdrop } from "@/components/motion/Decorative";
 import { ViralWall } from "@/components/motion/ViralWall";
-import { TIKTOK, TOP_TIKTOKS, compactNumber } from "@/content/social";
+import { SOCIAL_ACCOUNTS } from "@/content/social";
 
 /** A floating background skill word: position (%), visual weight, tint. */
 interface FloatingSkill {
@@ -168,28 +168,19 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
           lead={dict.home.skillsLead}
         />
 
-        {/* the audience behind the wall, in real numbers */}
+        {/* where the videos on the wall live */}
         <Reveal delay={0.15}>
-          <ul className="mt-5 flex flex-wrap gap-1.5 font-mono text-[0.66rem] sm:mt-6 sm:gap-2 sm:text-xs">
-            <li className="flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0c14]/85 px-2.5 py-1 text-text sm:px-3 sm:py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d6d] shadow-[0_0_10px_#ff4d6d] motion-safe:animate-pulse" />
-              {compactNumber(TIKTOK.views, locale)} {locale === "es" ? "vistas en TikTok" : "views on TikTok"}
-              <span className="hidden text-muted sm:inline">
-                {locale === "es" ? `en ${TIKTOK.videos} videos` : `over ${TIKTOK.videos} videos`}
-              </span>
-            </li>
-            {TOP_TIKTOKS.map((v) => (
-              <li key={v.url}>
+          <ul className="mt-5 flex flex-wrap gap-2 font-mono text-xs sm:mt-6">
+            {SOCIAL_ACCOUNTS.map((a) => (
+              <li key={a.handle}>
                 <a
-                  href={v.url}
+                  href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${resolveBilingual(v.title, locale)}: ${compactNumber(v.views, locale)} ${locale === "es" ? "vistas en TikTok" : "views on TikTok"}`}
-                  className="flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0b0c14]/85 px-2.5 py-1 text-muted transition-colors duration-200 hover:border-white/30 hover:text-text sm:px-3 sm:py-1.5"
+                  className="flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0c14]/85 px-3.5 py-2 text-muted transition-colors duration-200 hover:border-white/30 hover:text-text"
                 >
-                  <svg viewBox="0 0 8 10" className="h-2 w-2 text-[#25f4ee]" aria-hidden><path d="M1 1l6 4-6 4z" fill="currentColor" /></svg>
-                  <span className="text-text">{compactNumber(v.views, locale)}</span>
-                  <span className="hidden sm:inline">{resolveBilingual(v.title, locale)}</span>
+                  <span className="h-1.5 w-1.5 rounded-full" style={{ background: a.tone, boxShadow: `0 0 10px ${a.tone}` }} />
+                  {a.platform} <span className="text-text">{a.handle}</span>
                 </a>
               </li>
             ))}

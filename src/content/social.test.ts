@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TIKTOK, TOP_TIKTOKS, VIRAL_REELS, compactNumber } from "./social";
+import { VIRAL_REELS, compactNumber } from "./social";
 
 describe("compactNumber", () => {
   it("groups small numbers per locale", () => {
@@ -21,11 +21,6 @@ describe("social data", () => {
     const views = VIRAL_REELS.map((r) => r.views ?? 0);
     expect([...views].sort((a, b) => b - a)).toEqual(views);
     expect(new Set(VIRAL_REELS.map((r) => r.slug)).size).toBe(VIRAL_REELS.length);
-  });
-  it("lists the top TikToks most-watched first, inside the account total", () => {
-    const views = TOP_TIKTOKS.map((v) => v.views);
-    expect([...views].sort((a, b) => b - a)).toEqual(views);
-    expect(views.reduce((a, b) => a + b, 0)).toBeLessThan(TIKTOK.views);
   });
   it("has enough different reels for seven columns of five", () => {
     expect(new Set(VIRAL_REELS.map((r) => r.url)).size).toBe(35);

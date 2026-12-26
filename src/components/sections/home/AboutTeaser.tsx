@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Portrait } from "@/components/ui/Portrait";
 import { LateBackdrop } from "@/components/motion/Decorative";
 import { ProjectsBackdrop } from "@/components/motion/ProjectsBackdrop";
-import { SocialStats } from "./SocialStats";
+import { SocialLinks } from "./SocialLinks";
 
 const BIO = {
   es: "Soy Steven, ingeniero en sistemas con ~4 años construyendo software: freelance, enterprise (.NET, Go, Angular) y producto propio (Next.js, Supabase). GaloDev es la marca bajo la que diseño y envío.",
@@ -47,7 +47,7 @@ export function AboutTeaser({ locale, dict }: { locale: Locale; dict: Dict }) {
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <SocialStats locale={locale} />
+            <SocialLinks />
           </Reveal>
           <Reveal delay={0.15}>
             <div className="mt-6">
