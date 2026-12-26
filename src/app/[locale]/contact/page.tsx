@@ -85,7 +85,7 @@ export default async function ContactPage({
                   </span>
                 </span>
                 <span className="font-mono text-xs text-accent">
-                  {CONTACT.instagramFollowers} {locale === "es" ? "comunidad" : "community"}
+                  {locale === "es" ? "Mi red principal" : "My main account"}
                 </span>
               </a>
               <p className="font-mono text-xs text-faint">

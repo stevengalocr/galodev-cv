@@ -59,15 +59,15 @@ const MILESTONES: Milestone[] = [
     year: "2022",
     org: "Freelance",
     note: {
-      es: "Páginas web, tiendas e-commerce y documentación — los clientes llegaron por el contenido.",
-      en: "Websites, e-commerce stores and documentation — clients arrived through content.",
+      es: "Páginas web, tiendas e-commerce y documentación — los clientes llegaron por los videos que subía a TikTok.",
+      en: "Websites, e-commerce stores and documentation — clients arrived through the videos I posted on TikTok.",
     },
     tone: "#45c4d6",
     skills: [
       { label: "React", x: 78, y: 16, size: "lg", accent: true },
       { label: "E-commerce", x: 6, y: 26, size: "md" },
       { label: "JavaScript", x: 64, y: 68, size: "sm" },
-      { label: "TikTok +35k", x: 14, y: 74, size: "md" },
+      { label: "TikTok", x: 14, y: 74, size: "md" },
     ],
   },
   {
@@ -180,7 +180,7 @@ export function SkillsJourney({ locale, dict }: { locale: Locale; dict: Dict }) 
                   className="flex items-center gap-2 rounded-full border border-white/10 bg-[#0b0c14]/85 px-3.5 py-2 text-muted transition-colors duration-200 hover:border-white/30 hover:text-text"
                 >
                   <span className="h-1.5 w-1.5 rounded-full" style={{ background: a.tone, boxShadow: `0 0 10px ${a.tone}` }} />
-                  {a.platform} <span className="text-text">{a.handle}</span>
+                  <span className="text-text">{a.platform}</span> {resolveBilingual(a.role, locale)}
                 </a>
               </li>
             ))}

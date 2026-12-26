@@ -47,7 +47,7 @@ export function AboutTeaser({ locale, dict }: { locale: Locale; dict: Dict }) {
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <SocialLinks />
+            <SocialLinks locale={locale} />
           </Reveal>
           <Reveal delay={0.15}>
             <div className="mt-6">

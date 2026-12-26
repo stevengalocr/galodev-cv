@@ -7,11 +7,8 @@ export const CONTACT = {
   linkedin: "https://www.linkedin.com/in/steven-tercero-galo-94a6621bb",
   instagram: "https://instagram.com/galodevcr",
   instagramHandle: "@galodevcr",
-  /** Approx audience size — update as it grows. */
-  instagramFollowers: "+6k",
   tiktok: "https://www.tiktok.com/@galodev",
   tiktokHandle: "@galodev",
-  tiktokFollowers: "+35k",
   cv: "/cv.pdf", // ASSET: add public/cv.pdf
   /** GaloDev's WhatsApp Business (the same line every project uses). */
   whatsapp: "50672874779",

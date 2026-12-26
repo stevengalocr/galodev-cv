@@ -34,13 +34,13 @@ const BIO: Record<Locale, string[]> = {
     "Soy Steven, ingeniero en sistemas. Llevo aproximadamente cuatro años construyendo software: empecé como freelancer desde la universidad — páginas web, tiendas e-commerce y documentación para clientes — y, ya graduado, sumo más de tres años en desarrollo enterprise que llega a producción.",
     "En el día a día me muevo en stack enterprise — Angular, Go, C# y .NET sobre SQL Server, con Azure, Docker y Scrum — creando e integrando APIs REST y sistemas que operan en ambientes reales. En paralelo, bajo mi marca GaloDev, diseño y envío SaaS completos con Next.js y Supabase: cuatro productos en producción.",
     "Me muevo cómodo entre el negocio y el código: valido requerimientos, gestiono riesgos y me aseguro de que lo que se entrega funcione. Actualmente curso la Licenciatura en Ingeniería en Sistemas con énfasis en Calidad del Software.",
-    "También comparto lo que aprendo: como GaloDev he construido una comunidad de más de 35 mil personas en TikTok y 6 mil en Instagram (@galodevcr), creando contenido de desarrollo desde la universidad — así llegaron mis primeros clientes freelance.",
+    "También comparto lo que aprendo. Empecé en TikTok en 2022, desde la universidad: ahí aprendí a crear contenido y de ahí llegaron mis primeros clientes freelance. A inicios de 2025 lo dejé, con el trabajo ya ocupando mis días, y después lo retomé en Instagram (@galodevcr), que hoy es mi red principal.",
   ],
   en: [
     "I'm Steven, a systems engineer. I've been building software for about four years: I started freelancing while at university — websites, e-commerce stores and documentation for clients — and since graduating I've added more than three years of enterprise development that ships to production.",
     "Day to day I work in an enterprise stack — Angular, Go, C# and .NET over SQL Server, with Azure, Docker and Scrum — building and integrating REST APIs and systems that run in real production environments. In parallel, under my GaloDev brand, I design and ship complete SaaS products with Next.js and Supabase: four products in production.",
     "I'm comfortable between the business and the code: I validate requirements, manage risk and make sure what ships actually works. I'm currently pursuing a Licentiate in Computer Systems Engineering with a focus on Software Quality.",
-    "I also share what I learn: as GaloDev I've built a community of 35,000+ people on TikTok and 6,000+ on Instagram (@galodevcr), creating dev content since university — that's how my first freelance clients arrived.",
+    "I also share what I learn. I started on TikTok in 2022, while at university: that's where I learned to create content and where my first freelance clients came from. I stopped in early 2025, with work already filling my days, and later picked it up again on Instagram (@galodevcr), my main account today.",
   ],
 };
 
@@ -79,8 +79,8 @@ const EXPERIENCE: Job[] = [
         en: "Four products in production (Seltter, DataFud, BilBildin and Tuanis3D) with Next.js and Supabase (RLS).",
       },
       {
-        es: "Comunidad técnica: +35k en TikTok y +6k en Instagram creando contenido de desarrollo.",
-        en: "Technical community: 35k+ on TikTok and 6k+ on Instagram creating dev content.",
+        es: "Contenido de desarrollo: empecé en TikTok (2022 – 2025) y hoy lo publico en Instagram.",
+        en: "Dev content: I started on TikTok (2022 – 2025) and today I publish it on Instagram.",
       },
     ],
   },
@@ -109,8 +109,8 @@ const EXPERIENCE: Job[] = [
         en: "Websites, e-commerce stores and technical documentation for clients, from university until today.",
       },
       {
-        es: "Los proyectos llegaron por el contenido: los videos de desarrollo en TikTok e Instagram se convirtieron en mis primeros clientes.",
-        en: "Projects came through content: dev videos on TikTok and Instagram turned into my first clients.",
+        es: "Los proyectos llegaron por el contenido: los videos de desarrollo en TikTok se convirtieron en mis primeros clientes.",
+        en: "Projects came through content: dev videos on TikTok turned into my first clients.",
       },
     ],
   },
@@ -204,17 +204,6 @@ export default async function AboutPage({
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <a
-                href={CONTACT.tiktok}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 font-mono text-xs text-muted transition-colors duration-200 hover:border-accent/50 hover:text-text active:scale-95"
-              >
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
-                TikTok
-                <span className="text-faint">·</span>
-                <span className="text-accent">{CONTACT.tiktokFollowers}</span>
-              </a>
-              <a
                 href={CONTACT.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -223,7 +212,18 @@ export default async function AboutPage({
                 <Instagram className="h-3.5 w-3.5 text-accent" />
                 {CONTACT.instagramHandle}
                 <span className="text-faint">·</span>
-                <span className="text-accent">{CONTACT.instagramFollowers}</span>
+                <span className="text-accent">{locale === "es" ? "mi red principal" : "my main account"}</span>
+              </a>
+              <a
+                href={CONTACT.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-4 py-1.5 font-mono text-xs text-muted transition-colors duration-200 hover:border-accent/50 hover:text-text active:scale-95"
+              >
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
+                TikTok
+                <span className="text-faint">·</span>
+                <span className="text-muted">{locale === "es" ? "donde empecé" : "where I started"}</span>
               </a>
             </div>
           </div>
